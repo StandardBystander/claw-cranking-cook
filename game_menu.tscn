@@ -4,8 +4,18 @@
 [ext_resource type="PackedScene" uid="uid://bbxwc2y8x3rb3" path="res://crankatron/crank.tscn" id="2_5rxej"]
 [ext_resource type="Texture2D" uid="uid://daa3mxxb37cik" path="res://steel_pole_sgarmaturen_galvanized_4m.png" id="3_xxfb2"]
 [ext_resource type="PackedScene" uid="uid://djhl4ohkgds11" path="res://crankatron/crankatron.tscn" id="4_5rxej"]
+[ext_resource type="PackedScene" uid="uid://88nqlqbko45g" path="res://grab_component.tscn" id="5_xxfb2"]
 
-[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_4r0qh"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_4r0qh"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4r0qh"]
+radius = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ybnt4"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_sps4m"]
+radius = 0.1
 
 [node name="MainGame" type="HBoxContainer" unique_id=1020173049]
 custom_minimum_size = Vector2(360, 0)
@@ -79,32 +89,87 @@ render_target_update_mode = 4
 
 [node name="Level" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=2084475178]
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewportContainer/SubViewport/Level" unique_id=1287631778]
-transform = Transform3D(0.30237126, 0.34592065, -0.88820636, -0.11147874, 0.9382638, 0.32746542, 0.9466489, 0, 0.3222668, -17.722965, 14.930341, 3.0966225)
-light_angular_distance = 90.0
-
 [node name="Crankatron" parent="SubViewportContainer/SubViewport/Level" unique_id=2028706568 instance=ExtResource("4_5rxej")]
 
-[node name="Floor" type="StaticBody3D" parent="SubViewportContainer/SubViewport/Level" unique_id=2081130402]
+[node name="Ceiling" type="StaticBody3D" parent="SubViewportContainer/SubViewport/Level" unique_id=750519369]
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 10, 0, 5, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Level/Floor" unique_id=395816749]
-shape = SubResource("WorldBoundaryShape3D_4r0qh")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Level/Ceiling" unique_id=61419421]
+shape = SubResource("BoxShape3D_4r0qh")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Level/Floor" unique_id=379120247]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0)
-size = Vector3(100, 0.01, 100)
+[node name="CSGBox3D" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Level/Ceiling" unique_id=996395864]
 
-[node name="CSGBox3D" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Level" unique_id=405351542]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2062156, 1.0400391, 5.220852)
-size = Vector3(4.106201, 3.0800781, 3.0039063)
+[node name="Floor" type="StaticBody3D" parent="SubViewportContainer/SubViewport/Level" unique_id=1361547341]
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 10, 0, -0.5, 0)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Level" unique_id=39754202]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8183613, 3.9667358, -10.366795)
-size = Vector3(4.106201, 8.933472, 5.289917)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Level/Floor" unique_id=1239297282]
+shape = SubResource("BoxShape3D_4r0qh")
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Level" unique_id=1591927908]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.670769, 3.4450998, -6.487749)
-size = Vector3(7.036499, 1.8309937, 7.7147827)
+[node name="CSGBox3D" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Level/Floor" unique_id=492587431]
+
+[node name="Wall1" type="StaticBody3D" parent="SubViewportContainer/SubViewport/Level" unique_id=786523894]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 1, 0, 0, 5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Level/Wall1" unique_id=979968757]
+shape = SubResource("BoxShape3D_4r0qh")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Level/Wall1" unique_id=456016034]
+
+[node name="Wall2" type="StaticBody3D" parent="SubViewportContainer/SubViewport/Level" unique_id=1879413492]
+transform = Transform3D(-4.3711384e-07, 0, 0.99999994, 0, 9.999999, 0, -10, 0, -4.371139e-08, 5, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Level/Wall2" unique_id=1289002560]
+shape = SubResource("BoxShape3D_4r0qh")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Level/Wall2" unique_id=312404911]
+
+[node name="Wall3" type="StaticBody3D" parent="SubViewportContainer/SubViewport/Level" unique_id=905920421]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 1, 0, 0, -5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Level/Wall3" unique_id=1494564033]
+shape = SubResource("BoxShape3D_4r0qh")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Level/Wall3" unique_id=907088691]
+
+[node name="Wall4" type="StaticBody3D" parent="SubViewportContainer/SubViewport/Level" unique_id=323676407]
+transform = Transform3D(-4.3711384e-07, 0, 0.99999994, 0, 9.999999, 0, -10, 0, -4.371139e-08, -5, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Level/Wall4" unique_id=753710442]
+shape = SubResource("BoxShape3D_4r0qh")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Level/Wall4" unique_id=633007400]
+
+[node name="Desk" type="StaticBody3D" parent="SubViewportContainer/SubViewport/Level" unique_id=1760301928]
+transform = Transform3D(4, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, -4)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Level/Desk" unique_id=1138236601]
+shape = SubResource("BoxShape3D_4r0qh")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Level/Desk" unique_id=2136812189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5412135e-05, 0, 1.8715858e-05)
+
+[node name="RigidBody3D" type="RigidBody3D" parent="SubViewportContainer/SubViewport/Level" unique_id=2104874920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9343843, -3.3025117)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Level/RigidBody3D" unique_id=30525467]
+shape = SubResource("SphereShape3D_4r0qh")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="SubViewportContainer/SubViewport/Level/RigidBody3D" unique_id=590104335]
+radius = 0.1
+material = SubResource("StandardMaterial3D_ybnt4")
+
+[node name="GrabComponent" parent="SubViewportContainer/SubViewport/Level/RigidBody3D" unique_id=1363260739 node_paths=PackedStringArray("visual_node") instance=ExtResource("5_xxfb2")]
+visual_node = NodePath("../CSGSphere3D")
+grab_threshold = 0.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Level/RigidBody3D/GrabComponent" unique_id=1331542683]
+shape = SubResource("SphereShape3D_sps4m")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="SubViewportContainer/SubViewport/Level" unique_id=711054140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+light_energy = 5.0
+omni_range = 30.0
+omni_attenuation = 2.0
 
 [connection signal="cranked" from="SteelBG/MarginContainer/GridContainer/MovementCrank" to="SubViewportContainer/SubViewport/Level/Crankatron" method="_on_movement_crank_cranked"]
 [connection signal="cranked" from="SteelBG/MarginContainer/GridContainer/ActionCrank" to="SubViewportContainer/SubViewport/Level/Crankatron" method="_on_action_crank_cranked"]
