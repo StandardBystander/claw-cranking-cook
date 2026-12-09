@@ -58,10 +58,10 @@ func _on_movement_crank_cranked(value: float) -> void:
 	requested_distance += value if abs(value) > MOVEMENT_SENSITIVITY else 0.0
 
 
-func _on_action_crank_cranked(_value: float) -> void:
-	# TODO: This will easily be the most complex crank to implement...
-	# What have I gotten myself into??
-	pass
+func _on_claw_rot_crank_cranked(value: float) -> void:
+	# I REALLY overthought this crank's function initially...
+	if extension > CLAW_USE_THRESHOLD:
+		extender.rotation.x += value
 
 
 func _on_y_rot_crank_cranked(value: float) -> void:

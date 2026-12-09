@@ -73,8 +73,9 @@ columns = 2
 [node name="MovementCrank" parent="SteelBG/MarginContainer/GridContainer" unique_id=1086288714 instance=ExtResource("2_5rxej")]
 layout_mode = 2
 
-[node name="ActionCrank" parent="SteelBG/MarginContainer/GridContainer" unique_id=1761513966 instance=ExtResource("2_5rxej")]
+[node name="ClawRotCrank" parent="SteelBG/MarginContainer/GridContainer" unique_id=1761513966 instance=ExtResource("2_5rxej")]
 layout_mode = 2
+revolution_value = 1.047
 
 [node name="YRotCrank" parent="SteelBG/MarginContainer/GridContainer" unique_id=1765327845 instance=ExtResource("2_5rxej")]
 layout_mode = 2
@@ -219,7 +220,7 @@ omni_range = 30.0
 omni_attenuation = 2.0
 
 [connection signal="cranked" from="SteelBG/MarginContainer/GridContainer/MovementCrank" to="SubViewportContainer/SubViewport/Level/Crankatron" method="_on_movement_crank_cranked"]
-[connection signal="cranked" from="SteelBG/MarginContainer/GridContainer/ActionCrank" to="SubViewportContainer/SubViewport/Level/Crankatron" method="_on_action_crank_cranked"]
+[connection signal="cranked" from="SteelBG/MarginContainer/GridContainer/ClawRotCrank" to="SubViewportContainer/SubViewport/Level/Crankatron" method="_on_claw_rot_crank_cranked"]
 [connection signal="cranked" from="SteelBG/MarginContainer/GridContainer/YRotCrank" to="SubViewportContainer/SubViewport/Level/Crankatron" method="_on_y_rot_crank_cranked"]
 [connection signal="cranked" from="SteelBG/MarginContainer/GridContainer/XRotCrank" to="SubViewportContainer/SubViewport/Level/Crankatron" method="_on_x_rot_crank_cranked"]
 [connection signal="cranked" from="SteelBG/MarginContainer/GridContainer/ExtensionCrank" to="SubViewportContainer/SubViewport/Level/Crankatron" method="_on_extension_crank_cranked"]
