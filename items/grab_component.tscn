@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://88nqlqbko45g"]
 
-[ext_resource type="Script" uid="uid://jfn14y41pk62" path="res://grab_component.gd" id="1_sqkqh"]
+[ext_resource type="Script" uid="uid://jfn14y41pk62" path="res://items/grab_component.gd" id="1_sqkqh"]
 
 [node name="GrabComponent" type="Area3D" unique_id=1363260739]
 collision_layer = 2

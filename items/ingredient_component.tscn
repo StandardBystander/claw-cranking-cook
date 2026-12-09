@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://duoml5xwkadbh"]
+
+[ext_resource type="Script" uid="uid://b1brtlfuxc6ok" path="res://items/ingredient_component.gd" id="1_j3me8"]
+
+[node name="IngredientComponent" type="Area3D" unique_id=215984431]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_j3me8")

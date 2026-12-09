@@ -1,3 +1,4 @@
+@icon("res://addons/at-icons/node3d/hand.svg")
 class_name GrabComponent
 extends Area3D
 

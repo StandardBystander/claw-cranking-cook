@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://ch28f4f6mr4mn"]
+
+[ext_resource type="Script" uid="uid://dqik8wubjggfg" path="res://recipe_zone.gd" id="1_5aa7y"]
+
+[node name="RecipeZone" type="Area3D" unique_id=749811164]
+collision_layer = 16
+collision_mask = 8
+script = ExtResource("1_5aa7y")
+
+[node name="MakingTimer" type="Timer" parent="." unique_id=877896411]
+one_shot = true
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="timeout" from="MakingTimer" to="." method="_on_making_timer_timeout"]

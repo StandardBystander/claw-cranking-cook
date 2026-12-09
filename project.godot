@@ -20,6 +20,14 @@ config/icon="res://icon.svg"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[layer_names]
+
+3d_physics/layer_1="Static"
+3d_physics/layer_2="Grabbable"
+3d_physics/layer_3="Player"
+3d_physics/layer_4="Ingredient"
+3d_physics/layer_5="Recipe Zone"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
