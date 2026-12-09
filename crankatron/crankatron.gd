@@ -1,9 +1,12 @@
 extends CharacterBody3D
 
 
-const SPEED = 5.0
-const EXTENSION_LENGTH = 0.69939
-const MAX_CLAW_ANGLE = deg_to_rad(45)
+const SPEED := 3.0
+const SLOWDOWN_SECS := 0.2
+const MOVEMENT_SENSITIVITY = 0.0005
+
+const EXTENSION_LENGTH := 0.69939
+const MAX_CLAW_ANGLE := deg_to_rad(45)
 
 # Maps 0 to the extender being fully retracted and 1 to fully extended
 var extension: float:
@@ -21,23 +24,35 @@ var claw_grip: float:
 		$Camera3D/Base/Extender/RightClaw.rotation.y = -value * MAX_CLAW_ANGLE
 
 var claw_object: GrabComponent = null
+var requested_distance: float
 
 @onready var grab_sensor: Area3D = $Camera3D/Base/Extender/GrabSensor 
 
 
 func _physics_process(delta: float) -> void:
-	if velocity.length() != 0:
-		velocity = velocity.move_toward(Vector3.ZERO, SPEED * delta * 5)
+	if requested_distance != 0:
+		# This is subtracted due to the rotation being flipped
+		velocity.x -= SPEED * sin(rotation.y) * requested_distance
+		velocity.z -= SPEED * cos(rotation.y) * requested_distance
+		
+		velocity.x = clampf(velocity.x, -SPEED * abs(sin(rotation.y)), SPEED * abs(sin(rotation.y)))
+		velocity.z = clampf(velocity.z, -SPEED * abs(cos(rotation.y)), SPEED * abs(cos(rotation.y)))
+	
+	elif velocity.length() != 0:
+		velocity = velocity.move_toward(Vector3.ZERO, SPEED * delta / SLOWDOWN_SECS)
 	
 	move_and_slide()
+	
+	var travelled_distance = get_position_delta().length()
+	requested_distance = move_toward(requested_distance, 0, travelled_distance)
+	
+	# Decay requested distance if stuck or otherwise not moving
+	if travelled_distance == 0:
+		requested_distance = move_toward(requested_distance, 0, SPEED * delta / SLOWDOWN_SECS)
 
 
 func _on_movement_crank_cranked(value: float) -> void:
-	velocity.x += -SPEED * value * sin(rotation.y)
-	velocity.z += -SPEED * value * cos(rotation.y)
-	
-	velocity.x = clampf(velocity.x, -SPEED * sin(rotation.y), SPEED * sin(rotation.y))
-	velocity.z = clampf(velocity.z, -SPEED * cos(rotation.y), SPEED * cos(rotation.y))
+	requested_distance += value if abs(value) > MOVEMENT_SENSITIVITY else 0.0
 
 
 func _on_action_crank_cranked(_value: float) -> void:

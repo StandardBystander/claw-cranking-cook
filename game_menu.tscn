@@ -49,7 +49,6 @@ columns = 2
 
 [node name="MovementCrank" parent="SteelBG/MarginContainer/GridContainer" unique_id=1086288714 instance=ExtResource("2_5rxej")]
 layout_mode = 2
-revolution_value = 5.0
 
 [node name="ActionCrank" parent="SteelBG/MarginContainer/GridContainer" unique_id=1761513966 instance=ExtResource("2_5rxej")]
 layout_mode = 2
