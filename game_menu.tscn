@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://b3a6hxdn11wn4" path="res://items/ingredients/test_mochis/magenta_mochi.tscn" id="6_pbvm6"]
 [ext_resource type="PackedScene" uid="uid://ch28f4f6mr4mn" path="res://recipe_zone.tscn" id="7_wr0q8"]
 [ext_resource type="PackedScene" uid="uid://binpnerurmyvr" path="res://items/ingredients/test_mochis/yellow_mochi.tscn" id="7_yd342"]
+[ext_resource type="PackedScene" uid="uid://88nqlqbko45g" path="res://items/grab_component.tscn" id="8_4iehe"]
 [ext_resource type="Script" uid="uid://cbqn3217gu25x" path="res://recipe.gd" id="9_yd342"]
 [ext_resource type="PackedScene" uid="uid://di3xask33f406" path="res://items/ingredients/test_mochis/white_mochi.tscn" id="10_tklej"]
 [ext_resource type="PackedScene" uid="uid://bea466l06eym3" path="res://items/ingredients/test_mochis/scarlet_mochi.tscn" id="11_tklej"]

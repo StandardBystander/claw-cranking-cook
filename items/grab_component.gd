@@ -52,7 +52,7 @@ func enter_grab(grab_sensor: Area3D) -> void:
 	get_parent_node_3d().rotation = rotation_offset
 
 
-func exit_grab(grab_sensor: Area3D) -> void:
+func exit_grab(grab_sensor: GrabSensor) -> void:
 	if not can_grab:
 		return
 	
@@ -62,8 +62,4 @@ func exit_grab(grab_sensor: Area3D) -> void:
 	if get_parent() is RigidBody3D:
 		(get_parent() as RigidBody3D).freeze = false
 	
-	# Grab sensor > Extender > Base > Camera3D > Crankatron > Main Level
-	# TODO: Find less sloppy solution
-	get_parent().reparent(
-		grab_sensor.get_parent().get_parent().get_parent().get_parent().get_parent()
-	)
+	get_parent().reparent(grab_sensor.wielder.get_parent())
