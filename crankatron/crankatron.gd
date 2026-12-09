@@ -81,7 +81,11 @@ func _on_grip_crank_cranked(value: float) -> void:
 	claw_grip = clampf(claw_grip, claw_object.grab_threshold if claw_object != null else 0.0, 1)
 	
 	# Closing claw while able to grab
-	if value < 0 and grab_sensor.has_overlapping_areas():
+	if value < 0 and grab_sensor.has_overlapping_areas() and claw_object == null:
+		# Why is this an edge case I need to consider???
+		if len(grab_sensor.get_overlapping_areas()) == 0:
+			return
+		
 		var grabbable := (grab_sensor.get_overlapping_areas()[0] as GrabComponent)
 		
 		if not grabbable.can_grab:
