@@ -20,6 +20,10 @@ var claw_grip: float:
 		$Camera3D/Base/Extender/LeftClaw.rotation.y = value * MAX_CLAW_ANGLE
 		$Camera3D/Base/Extender/RightClaw.rotation.y = -value * MAX_CLAW_ANGLE
 
+var claw_object: GrabComponent = null
+
+@onready var grab_sensor: Area3D = $Camera3D/Base/Extender/GrabSensor 
+
 
 func _physics_process(delta: float) -> void:
 	if velocity.length() != 0:
@@ -60,4 +64,20 @@ func _on_extension_crank_cranked(value: float) -> void:
 
 func _on_grip_crank_cranked(value: float) -> void:
 	claw_grip += value
-	claw_grip = clampf(claw_grip, 0, 1)
+	claw_grip = clampf(claw_grip, claw_object.grab_threshold if claw_object != null else 0.0, 1)
+	
+	# Closing claw while able to grab
+	if value < 0 and grab_sensor.has_overlapping_areas():
+		var grabbable := (grab_sensor.get_overlapping_areas()[0] as GrabComponent)
+		
+		# Ensure that the claw wasn't already closed
+		if claw_grip < grabbable.grab_threshold and claw_grip - value > grabbable.grab_threshold:
+			claw_grip = grabbable.grab_threshold
+			grabbable.enter_grab(grab_sensor)
+			
+			claw_object = grabbable
+	# Opening claw while holding an object
+	elif claw_object != null and claw_grip > claw_object.grab_threshold + 0.1: # Hardcoded leeway
+		claw_object.exit_grab(grab_sensor)
+		
+		claw_object = null
