@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://b3a6hxdn11wn4"]
+
+[ext_resource type="PackedScene" uid="uid://88nqlqbko45g" path="res://items/grab_component.tscn" id="1_ru70a"]
+[ext_resource type="PackedScene" uid="uid://duoml5xwkadbh" path="res://items/ingredient_component.tscn" id="2_xvtlt"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4r0qh"]
+radius = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wr0q8"]
+albedo_color = Color(1, 0, 1, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_sps4m"]
+radius = 0.1
+
+[node name="MagentaMochi" type="RigidBody3D" unique_id=775448843]
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1375904413]
+shape = SubResource("SphereShape3D_4r0qh")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=633443322]
+radius = 0.1
+material = SubResource("StandardMaterial3D_wr0q8")
+
+[node name="GrabComponent" parent="." unique_id=1363260739 node_paths=PackedStringArray("visual_node") instance=ExtResource("1_ru70a")]
+visual_node = NodePath("../CSGSphere3D")
+grab_threshold = 0.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GrabComponent" unique_id=370848198]
+shape = SubResource("SphereShape3D_sps4m")
+
+[node name="IngredientComponent" parent="." unique_id=215984431 instance=ExtResource("2_xvtlt")]
+type = "Magenta Mochi"
+amount = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="IngredientComponent" unique_id=1204625806]
+shape = SubResource("SphereShape3D_4r0qh")

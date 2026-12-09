@@ -4,18 +4,41 @@
 [ext_resource type="PackedScene" uid="uid://bbxwc2y8x3rb3" path="res://crankatron/crank.tscn" id="2_5rxej"]
 [ext_resource type="Texture2D" uid="uid://daa3mxxb37cik" path="res://steel_pole_sgarmaturen_galvanized_4m.png" id="3_xxfb2"]
 [ext_resource type="PackedScene" uid="uid://djhl4ohkgds11" path="res://crankatron/crankatron.tscn" id="4_5rxej"]
-[ext_resource type="PackedScene" uid="uid://88nqlqbko45g" path="res://grab_component.tscn" id="5_xxfb2"]
+[ext_resource type="PackedScene" uid="uid://uprsr68uavcf" path="res://items/ingredients/test_mochis/cyan_mochi.tscn" id="5_3rcmp"]
+[ext_resource type="PackedScene" uid="uid://b3a6hxdn11wn4" path="res://items/ingredients/test_mochis/magenta_mochi.tscn" id="6_pbvm6"]
+[ext_resource type="PackedScene" uid="uid://ch28f4f6mr4mn" path="res://recipe_zone.tscn" id="7_wr0q8"]
+[ext_resource type="PackedScene" uid="uid://binpnerurmyvr" path="res://items/ingredients/test_mochis/yellow_mochi.tscn" id="7_yd342"]
+[ext_resource type="Script" uid="uid://cbqn3217gu25x" path="res://recipe.gd" id="9_yd342"]
+[ext_resource type="PackedScene" uid="uid://di3xask33f406" path="res://items/ingredients/test_mochis/white_mochi.tscn" id="10_tklej"]
+[ext_resource type="PackedScene" uid="uid://bea466l06eym3" path="res://items/ingredients/test_mochis/scarlet_mochi.tscn" id="11_tklej"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4r0qh"]
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_4r0qh"]
-radius = 0.1
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pbvm6"]
+metallic = 1.0
+metallic_specular = 1.0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ybnt4"]
-albedo_color = Color(1, 0, 0, 1)
+[sub_resource type="Resource" id="Resource_tklej"]
+script = ExtResource("9_yd342")
+required = Dictionary[String, int]({
+"Cyan Mochi": 1,
+"Magenta Mochi": 1,
+"Yellow Mochi": 1
+})
+result = ExtResource("10_tklej")
+metadata/_custom_type_script = "uid://cbqn3217gu25x"
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_sps4m"]
-radius = 0.1
+[sub_resource type="Resource" id="Resource_yd342"]
+script = ExtResource("9_yd342")
+required = Dictionary[String, int]({
+"Magenta Mochi": 3,
+"Yellow Mochi": 1
+})
+result = ExtResource("11_tklej")
+metadata/_custom_type_script = "uid://cbqn3217gu25x"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yd342"]
+size = Vector3(1, 0.5, 1)
 
 [node name="MainGame" type="HBoxContainer" unique_id=1020173049]
 custom_minimum_size = Vector2(360, 0)
@@ -86,85 +109,110 @@ handle_input_locally = false
 size = Vector2i(702, 648)
 render_target_update_mode = 4
 
-[node name="Level" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=2084475178]
+[node name="Level" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=1057659307]
 
 [node name="Crankatron" parent="SubViewportContainer/SubViewport/Level" unique_id=2028706568 instance=ExtResource("4_5rxej")]
 
-[node name="Ceiling" type="StaticBody3D" parent="SubViewportContainer/SubViewport/Level" unique_id=750519369]
+[node name="Ceiling" type="StaticBody3D" parent="SubViewportContainer/SubViewport/Level" unique_id=1127644941]
 transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 10, 0, 5, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Level/Ceiling" unique_id=61419421]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Level/Ceiling" unique_id=1597360429]
 shape = SubResource("BoxShape3D_4r0qh")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Level/Ceiling" unique_id=996395864]
+[node name="CSGBox3D" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Level/Ceiling" unique_id=2115983047]
 
-[node name="Floor" type="StaticBody3D" parent="SubViewportContainer/SubViewport/Level" unique_id=1361547341]
+[node name="Floor" type="StaticBody3D" parent="SubViewportContainer/SubViewport/Level" unique_id=1858253353]
 transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 10, 0, -0.5, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Level/Floor" unique_id=1239297282]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Level/Floor" unique_id=455632840]
 shape = SubResource("BoxShape3D_4r0qh")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Level/Floor" unique_id=492587431]
+[node name="CSGBox3D" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Level/Floor" unique_id=1680809274]
 
-[node name="Wall1" type="StaticBody3D" parent="SubViewportContainer/SubViewport/Level" unique_id=786523894]
+[node name="Wall1" type="StaticBody3D" parent="SubViewportContainer/SubViewport/Level" unique_id=396972261]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 1, 0, 0, 5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Level/Wall1" unique_id=979968757]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Level/Wall1" unique_id=265094390]
 shape = SubResource("BoxShape3D_4r0qh")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Level/Wall1" unique_id=456016034]
+[node name="CSGBox3D" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Level/Wall1" unique_id=1725213764]
 
-[node name="Wall2" type="StaticBody3D" parent="SubViewportContainer/SubViewport/Level" unique_id=1879413492]
+[node name="Wall2" type="StaticBody3D" parent="SubViewportContainer/SubViewport/Level" unique_id=275783706]
 transform = Transform3D(-4.3711384e-07, 0, 0.99999994, 0, 9.999999, 0, -10, 0, -4.371139e-08, 5, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Level/Wall2" unique_id=1289002560]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Level/Wall2" unique_id=68588303]
 shape = SubResource("BoxShape3D_4r0qh")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Level/Wall2" unique_id=312404911]
+[node name="CSGBox3D" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Level/Wall2" unique_id=505087234]
 
-[node name="Wall3" type="StaticBody3D" parent="SubViewportContainer/SubViewport/Level" unique_id=905920421]
+[node name="Wall3" type="StaticBody3D" parent="SubViewportContainer/SubViewport/Level" unique_id=1380650282]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 1, 0, 0, -5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Level/Wall3" unique_id=1494564033]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Level/Wall3" unique_id=1967703016]
 shape = SubResource("BoxShape3D_4r0qh")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Level/Wall3" unique_id=907088691]
+[node name="CSGBox3D" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Level/Wall3" unique_id=36150075]
 
-[node name="Wall4" type="StaticBody3D" parent="SubViewportContainer/SubViewport/Level" unique_id=323676407]
+[node name="Wall4" type="StaticBody3D" parent="SubViewportContainer/SubViewport/Level" unique_id=1177788726]
 transform = Transform3D(-4.3711384e-07, 0, 0.99999994, 0, 9.999999, 0, -10, 0, -4.371139e-08, -5, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Level/Wall4" unique_id=753710442]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Level/Wall4" unique_id=2056531381]
 shape = SubResource("BoxShape3D_4r0qh")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Level/Wall4" unique_id=633007400]
+[node name="CSGBox3D" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Level/Wall4" unique_id=192121536]
 
-[node name="Desk" type="StaticBody3D" parent="SubViewportContainer/SubViewport/Level" unique_id=1760301928]
-transform = Transform3D(4, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, -4)
+[node name="Desk" type="StaticBody3D" parent="SubViewportContainer/SubViewport/Level" unique_id=208502053]
+transform = Transform3D(4, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 4)
+collision_mask = 7
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Level/Desk" unique_id=1138236601]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Level/Desk" unique_id=128124379]
 shape = SubResource("BoxShape3D_4r0qh")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Level/Desk" unique_id=2136812189]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5412135e-05, 0, 1.8715858e-05)
+[node name="CSGBox3D" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Level/Desk" unique_id=1326787330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5412135e-05, 0, 1.859665e-05)
 
-[node name="RigidBody3D" type="RigidBody3D" parent="SubViewportContainer/SubViewport/Level" unique_id=2104874920]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9343843, -3.3025117)
+[node name="CyanMochi" parent="SubViewportContainer/SubViewport/Level" unique_id=595705017 instance=ExtResource("5_3rcmp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4769781, 2.9343843, 3.6974883)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Level/RigidBody3D" unique_id=30525467]
-shape = SubResource("SphereShape3D_4r0qh")
+[node name="MagentaMochi" parent="SubViewportContainer/SubViewport/Level" unique_id=775448843 instance=ExtResource("6_pbvm6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9690939, 2.9343843, 3.6974883)
 
-[node name="CSGSphere3D" type="CSGSphere3D" parent="SubViewportContainer/SubViewport/Level/RigidBody3D" unique_id=590104335]
-radius = 0.1
-material = SubResource("StandardMaterial3D_ybnt4")
+[node name="MagentaMochi2" parent="SubViewportContainer/SubViewport/Level" unique_id=11317616 instance=ExtResource("6_pbvm6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9690939, 2.9343843, 4.006808)
 
-[node name="GrabComponent" parent="SubViewportContainer/SubViewport/Level/RigidBody3D" unique_id=1363260739 node_paths=PackedStringArray("visual_node") instance=ExtResource("5_xxfb2")]
-visual_node = NodePath("../CSGSphere3D")
-grab_threshold = 0.5
+[node name="MagentaMochi3" parent="SubViewportContainer/SubViewport/Level" unique_id=882240447 instance=ExtResource("6_pbvm6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05827558, 2.9343843, 4.006808)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Level/RigidBody3D/GrabComponent" unique_id=1331542683]
-shape = SubResource("SphereShape3D_sps4m")
+[node name="YellowMochi" parent="SubViewportContainer/SubViewport/Level" unique_id=1466370592 instance=ExtResource("7_yd342")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5871502, 2.9343843, 4.013668)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="SubViewportContainer/SubViewport/Level" unique_id=711054140]
+[node name="YellowMochi2" parent="SubViewportContainer/SubViewport/Level" unique_id=168900923 instance=ExtResource("7_yd342")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2633935, 2.9343843, 3.2892427)
+
+[node name="YellowMochi3" parent="SubViewportContainer/SubViewport/Level" unique_id=887454566 instance=ExtResource("7_yd342")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64528334, 2.9343843, 4.003039)
+
+[node name="MochiMaker" type="StaticBody3D" parent="SubViewportContainer/SubViewport/Level" unique_id=1033907398]
+transform = Transform3D(1, 0, 0, 0, 0.2, 0, 0, 0, 1, -1.293, 1, 3.697)
+collision_mask = 5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Level/MochiMaker" unique_id=1658589157]
+shape = SubResource("BoxShape3D_4r0qh")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Level/MochiMaker" unique_id=970622024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5412135e-05, 0, 1.859665e-05)
+material = SubResource("StandardMaterial3D_pbvm6")
+
+[node name="RecipeZone" parent="SubViewportContainer/SubViewport/Level/MochiMaker" unique_id=749811164 instance=ExtResource("7_wr0q8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7053318, 0)
+recipes = Array[ExtResource("9_yd342")]([SubResource("Resource_tklej"), SubResource("Resource_yd342")])
+making_seconds = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Level/MochiMaker/RecipeZone" unique_id=893561178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.054786682, 0)
+shape = SubResource("BoxShape3D_yd342")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="SubViewportContainer/SubViewport/Level" unique_id=1947510155]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
 light_energy = 5.0
 omni_range = 30.0
