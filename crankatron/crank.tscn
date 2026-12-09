@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://bbxwc2y8x3rb3"]
+
+[ext_resource type="Script" uid="uid://dydfhcjfsilo3" path="res://crankatron/crank.gd" id="1_kyvyh"]
+[ext_resource type="Texture2D" uid="uid://cc0n852pf4w47" path="res://crankatron/crank_ebay_137266843939_edited.png" id="2_h0tbr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ak333"]
+
+[node name="Crank" type="Control" unique_id=1086288714]
+custom_minimum_size = Vector2(180, 180)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_visual_only = false
+script = ExtResource("1_kyvyh")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1322384741]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -648.0
+offset_top = -648.0
+offset_right = 648.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.125, 0.125)
+offset_transform_visual_only = false
+texture = ExtResource("2_h0tbr")
+
+[node name="Button" type="Button" parent="TextureRect" unique_id=556052543]
+z_index = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -47.5
+offset_top = -15.5
+offset_right = 47.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(440, 200)
+offset_transform_scale = Vector2(6, 18)
+offset_transform_visual_only = false
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ak333")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ak333")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ak333")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_ak333")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ak333")
+
+[connection signal="button_down" from="TextureRect/Button" to="." method="_on_button_button_down"]
+[connection signal="button_up" from="TextureRect/Button" to="." method="_on_button_button_up"]

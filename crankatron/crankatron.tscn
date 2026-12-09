@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://djhl4ohkgds11"]
+
+[ext_resource type="Script" uid="uid://dd4gc2v8n87oc" path="res://crankatron/crankatron.gd" id="1_w1os4"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sps4m"]
+
+[node name="Crankatron" type="CharacterBody3D" unique_id=2028706568]
+script = ExtResource("1_w1os4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=559398396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_sps4m")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=294758155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
