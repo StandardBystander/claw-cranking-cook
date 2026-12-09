@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cj0p0x0hr8dgn"
-path="res://.godot/imported/arm.glb-98118302132ab1cd1d521d1add9a2119.scn"
+uid="uid://doq3sv8bxciyk"
+path="res://.godot/imported/extender.glb-78fde18fb28dcc85d2e04be7c7cac193.scn"
 
 [deps]
 
-source_file="res://crankatron/assets/arm.glb"
-dest_files=["res://.godot/imported/arm.glb-98118302132ab1cd1d521d1add9a2119.scn"]
+source_file="res://crankatron/assets/extender.glb"
+dest_files=["res://.godot/imported/extender.glb-78fde18fb28dcc85d2e04be7c7cac193.scn"]
 
 [params]
 

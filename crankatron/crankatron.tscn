@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://djhl4ohkgds11"]
 
 [ext_resource type="Script" uid="uid://dd4gc2v8n87oc" path="res://crankatron/crankatron.gd" id="1_w1os4"]
-[ext_resource type="PackedScene" uid="uid://cj0p0x0hr8dgn" path="res://crankatron/assets/arm.glb" id="2_8h2p8"]
-[ext_resource type="PackedScene" uid="uid://doq3sv8bxciyk" path="res://crankatron/assets/forearm.glb" id="3_ndw6s"]
+[ext_resource type="PackedScene" uid="uid://cj0p0x0hr8dgn" path="res://crankatron/assets/base.glb" id="2_8h2p8"]
+[ext_resource type="PackedScene" uid="uid://doq3sv8bxciyk" path="res://crankatron/assets/extender.glb" id="3_ndw6s"]
 [ext_resource type="PackedScene" uid="uid://qe7icxg30ybw" path="res://crankatron/assets/claw.glb" id="4_ybnt4"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sps4m"]
