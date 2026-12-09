@@ -54,13 +54,13 @@ revolution_value = 5.0
 [node name="ActionCrank" parent="SteelBG/MarginContainer/GridContainer" unique_id=1761513966 instance=ExtResource("2_5rxej")]
 layout_mode = 2
 
-[node name="XRotCrank" parent="SteelBG/MarginContainer/GridContainer" unique_id=1534063349 instance=ExtResource("2_5rxej")]
-layout_mode = 2
-revolution_value = 0.393
-
 [node name="YRotCrank" parent="SteelBG/MarginContainer/GridContainer" unique_id=1765327845 instance=ExtResource("2_5rxej")]
 layout_mode = 2
 revolution_value = 0.524
+
+[node name="XRotCrank" parent="SteelBG/MarginContainer/GridContainer" unique_id=1534063349 instance=ExtResource("2_5rxej")]
+layout_mode = 2
+revolution_value = 0.393
 
 [node name="ExtensionCrank" parent="SteelBG/MarginContainer/GridContainer" unique_id=1118338012 instance=ExtResource("2_5rxej")]
 layout_mode = 2
@@ -173,7 +173,7 @@ omni_attenuation = 2.0
 
 [connection signal="cranked" from="SteelBG/MarginContainer/GridContainer/MovementCrank" to="SubViewportContainer/SubViewport/Level/Crankatron" method="_on_movement_crank_cranked"]
 [connection signal="cranked" from="SteelBG/MarginContainer/GridContainer/ActionCrank" to="SubViewportContainer/SubViewport/Level/Crankatron" method="_on_action_crank_cranked"]
-[connection signal="cranked" from="SteelBG/MarginContainer/GridContainer/XRotCrank" to="SubViewportContainer/SubViewport/Level/Crankatron" method="_on_x_rot_crank_cranked"]
 [connection signal="cranked" from="SteelBG/MarginContainer/GridContainer/YRotCrank" to="SubViewportContainer/SubViewport/Level/Crankatron" method="_on_y_rot_crank_cranked"]
+[connection signal="cranked" from="SteelBG/MarginContainer/GridContainer/XRotCrank" to="SubViewportContainer/SubViewport/Level/Crankatron" method="_on_x_rot_crank_cranked"]
 [connection signal="cranked" from="SteelBG/MarginContainer/GridContainer/ExtensionCrank" to="SubViewportContainer/SubViewport/Level/Crankatron" method="_on_extension_crank_cranked"]
 [connection signal="cranked" from="SteelBG/MarginContainer/GridContainer/GripCrank" to="SubViewportContainer/SubViewport/Level/Crankatron" method="_on_grip_crank_cranked"]
