@@ -11,21 +11,24 @@ const MAX_CLAW_ANGLE := deg_to_rad(45)
 # Maps 0 to the extender being fully retracted and 1 to fully extended
 var extension: float:
 	get:
-		return (EXTENSION_LENGTH + $Camera3D/Base/Extender.position.x) / EXTENSION_LENGTH
+		return (EXTENSION_LENGTH + extender.position.x) / EXTENSION_LENGTH
 	set(value):
-		$Camera3D/Base/Extender.position.x = (1 - value) * -EXTENSION_LENGTH
+		extender.position.x = (1 - value) * -EXTENSION_LENGTH
 
 # Maps 0 to the claws being closed and 1 to fully opened
 var claw_grip: float:
 	get:
-		return $Camera3D/Base/Extender/LeftClaw.rotation.y / MAX_CLAW_ANGLE
+		return (extender.get_child(1).rotation.y) / MAX_CLAW_ANGLE
 	set(value):
-		$Camera3D/Base/Extender/LeftClaw.rotation.y = value * MAX_CLAW_ANGLE
-		$Camera3D/Base/Extender/RightClaw.rotation.y = -value * MAX_CLAW_ANGLE
+		value = clampf(value, 0, 1)
+		
+		extender.get_child(1).rotation.y = value * MAX_CLAW_ANGLE
+		extender.get_child(2).rotation.y = -value * MAX_CLAW_ANGLE - PI
 
 var claw_object: GrabComponent = null
 var requested_distance: float
 
+@onready var extender := $Camera3D/Base/Extender
 @onready var grab_sensor: Area3D = $Camera3D/Base/Extender/GrabSensor 
 
 

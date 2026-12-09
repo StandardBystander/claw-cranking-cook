@@ -28,11 +28,11 @@ transform = Transform3D(-0.22145586, 0, 0.97517025, 0.22813815, 0.9722492, 0.051
 [node name="Extender" parent="Camera3D/Base" unique_id=1229930673 instance=ExtResource("3_ndw6s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.699, 0, 0)
 
-[node name="RightClaw" parent="Camera3D/Base/Extender" unique_id=2040561818 instance=ExtResource("4_ybnt4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.699, 0, 0)
-
 [node name="LeftClaw" parent="Camera3D/Base/Extender" unique_id=148676103 instance=ExtResource("4_ybnt4")]
-transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0.699, 0, 0)
+transform = Transform3D(1.0000004, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000004, 0.69900006, 0, 1.7881393e-07)
+
+[node name="RightClaw" parent="Camera3D/Base/Extender" unique_id=2040561818 instance=ExtResource("4_ybnt4")]
+transform = Transform3D(1.0000005, -8.742282e-08, -8.742282e-08, -8.742282e-08, -1.0000005, 0, -8.742282e-08, 7.642745e-15, -1.0000005, 0.69900006, -1.1920929e-07, 2.3841858e-07)
 
 [node name="GrabSensor" type="Area3D" parent="Camera3D/Base/Extender" unique_id=1437747779]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.785, 0, 0)
