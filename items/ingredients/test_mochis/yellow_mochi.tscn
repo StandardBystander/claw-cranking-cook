@@ -19,8 +19,7 @@ shape = SubResource("SphereShape3D_4r0qh")
 radius = 0.1
 material = SubResource("StandardMaterial3D_3rcmp")
 
-[node name="GrabComponent" parent="." unique_id=1363260739 node_paths=PackedStringArray("visual_node") instance=ExtResource("1_pjb38")]
-visual_node = NodePath("../CSGSphere3D")
+[node name="GrabComponent" parent="." unique_id=1363260739 instance=ExtResource("1_pjb38")]
 grab_threshold = 0.5
 
 [node name="IngredientComponent" parent="." unique_id=215984431 instance=ExtResource("2_l5ca7")]

@@ -6,7 +6,7 @@ extends Area3D
 @export var type: String
 @export var amount: int
 
-@export var grab_component: GrabComponent
+var grab_component: GrabComponent
 
 
 func _ready() -> void:

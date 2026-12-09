@@ -19,8 +19,7 @@ shape = SubResource("SphereShape3D_iyloh")
 radius = 0.144
 material = SubResource("StandardMaterial3D_lqrpb")
 
-[node name="GrabComponent" parent="." unique_id=1363260739 node_paths=PackedStringArray("visual_node") instance=ExtResource("1_lqrpb")]
-visual_node = NodePath("../CSGSphere3D")
+[node name="GrabComponent" parent="." unique_id=1363260739 instance=ExtResource("1_lqrpb")]
 position_offset = Vector3(0.05, 0, 0)
 grab_threshold = 0.7
 
