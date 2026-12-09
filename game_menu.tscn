@@ -55,7 +55,7 @@ layout_mode = 2
 
 [node name="YRotCrank" parent="SteelBG/MarginContainer/GridContainer" unique_id=1765327845 instance=ExtResource("2_5rxej")]
 layout_mode = 2
-revolution_value = 0.524
+revolution_value = 0.785
 
 [node name="XRotCrank" parent="SteelBG/MarginContainer/GridContainer" unique_id=1534063349 instance=ExtResource("2_5rxej")]
 layout_mode = 2
