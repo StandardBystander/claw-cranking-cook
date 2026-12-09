@@ -7,6 +7,7 @@ const MOVEMENT_SENSITIVITY = 0.0005
 
 const EXTENSION_LENGTH := 0.69939
 const MAX_CLAW_ANGLE := deg_to_rad(45)
+const CLAW_USE_THRESHOLD := 0.04
 
 # Maps 0 to the extender being fully retracted and 1 to fully extended
 var extension: float:
@@ -63,6 +64,10 @@ func _on_action_crank_cranked(_value: float) -> void:
 	pass
 
 
+func _on_y_rot_crank_cranked(value: float) -> void:
+	rotation.y += value
+
+
 func _on_x_rot_crank_cranked(value: float) -> void:
 	var camera = $Camera3D
 	
@@ -70,18 +75,24 @@ func _on_x_rot_crank_cranked(value: float) -> void:
 	camera.rotation.x = clampf(camera.rotation.x, -PI / 2, PI / 2)
 
 
-func _on_y_rot_crank_cranked(value: float) -> void:
-	rotation.y += value
-
-
 func _on_extension_crank_cranked(value: float) -> void:
+	if claw_object != null and extension + value < CLAW_USE_THRESHOLD:
+		return
+	
 	extension += value
 	extension = clampf(extension, 0, 1)
+	
+	if claw_object == null and extension < CLAW_USE_THRESHOLD:
+		claw_grip = min(claw_grip, (extension + 0.001) / CLAW_USE_THRESHOLD)
 
 
 func _on_grip_crank_cranked(value: float) -> void:
 	claw_grip += value
-	claw_grip = clampf(claw_grip, claw_object.grab_threshold if claw_object != null else 0.0, 1)
+	claw_grip = clampf(
+		claw_grip, 
+		claw_object.grab_threshold if claw_object != null else 0.0, 
+		(extension + 0.001) / CLAW_USE_THRESHOLD if extension < CLAW_USE_THRESHOLD else 1.0
+	)
 	
 	# Closing claw while able to grab
 	if value < 0 and grab_sensor.has_overlapping_areas() and claw_object == null:
