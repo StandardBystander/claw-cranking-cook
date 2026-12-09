@@ -31,9 +31,8 @@ var requested_distance: float
 
 func _physics_process(delta: float) -> void:
 	if requested_distance != 0:
-		# This is subtracted due to the rotation being flipped
-		velocity.x -= SPEED * sin(rotation.y) * requested_distance
-		velocity.z -= SPEED * cos(rotation.y) * requested_distance
+		velocity.x += SPEED * sin(rotation.y) * requested_distance
+		velocity.z += SPEED * cos(rotation.y) * requested_distance
 		
 		velocity.x = clampf(velocity.x, -SPEED * abs(sin(rotation.y)), SPEED * abs(sin(rotation.y)))
 		velocity.z = clampf(velocity.z, -SPEED * abs(cos(rotation.y)), SPEED * abs(cos(rotation.y)))
