@@ -10,8 +10,13 @@ extends Area3D
 
 @export_range(0, 1) var grab_threshold: float
 
+var can_grab := true
+
 
 func enter_grab(grab_sensor: Area3D) -> void:
+	if not can_grab:
+		return
+	
 	var visual_clone = visual_node.duplicate()
 	
 	visual_clone.position = position_offset
@@ -23,6 +28,9 @@ func enter_grab(grab_sensor: Area3D) -> void:
 
 
 func exit_grab(grab_sensor: Area3D) -> void:
+	if not can_grab:
+		return
+	
 	get_parent_node_3d().visible = true
 	
 	# The sensor should have 2 children at this point: CollisionShape3D and the visual clone

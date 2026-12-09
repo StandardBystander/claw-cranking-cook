@@ -54,6 +54,11 @@ func _on_area_entered(area: Area3D) -> void:
 	
 	for recipe in recipes:
 		if recipe.can_make(current_ingredients):
+			for ingredient_area in get_overlapping_areas():
+				ingredient_area = ingredient_area as IngredientComponent
+				if ingredient_area.grab_component != null:
+					(ingredient_area as IngredientComponent).grab_component.can_grab = false
+			
 			$MakingTimer.start()
 
 
@@ -62,6 +67,9 @@ func _on_area_exited(area: Area3D) -> void:
 		return
 	
 	var ingredient: IngredientComponent = area as IngredientComponent
+	
+	if ingredient.grab_component != null:
+		ingredient.grab_component.can_grab = true
 	
 	# Bizzare edge case I never expect to occur
 	if ingredient.type not in current_ingredients:

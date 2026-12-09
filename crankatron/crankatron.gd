@@ -84,6 +84,9 @@ func _on_grip_crank_cranked(value: float) -> void:
 	if value < 0 and grab_sensor.has_overlapping_areas():
 		var grabbable := (grab_sensor.get_overlapping_areas()[0] as GrabComponent)
 		
+		if not grabbable.can_grab:
+			return
+		
 		# Ensure that the claw wasn't already closed
 		if claw_grip < grabbable.grab_threshold and claw_grip - value > grabbable.grab_threshold:
 			claw_grip = grabbable.grab_threshold
