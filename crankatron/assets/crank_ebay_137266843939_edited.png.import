@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cc0n852pf4w47"
-path="res://.godot/imported/crank_ebay_137266843939_edited.png-40092b5af31fbc264793a4a7877f058b.ctex"
+path="res://.godot/imported/crank_ebay_137266843939_edited.png-6ba18728eb5d8b92f5370b473aafe872.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://crankatron/crank_ebay_137266843939_edited.png"
-dest_files=["res://.godot/imported/crank_ebay_137266843939_edited.png-40092b5af31fbc264793a4a7877f058b.ctex"]
+source_file="res://crankatron/assets/crank_ebay_137266843939_edited.png"
+dest_files=["res://.godot/imported/crank_ebay_137266843939_edited.png-6ba18728eb5d8b92f5370b473aafe872.ctex"]
 
 [params]
 

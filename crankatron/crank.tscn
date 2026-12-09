@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bbxwc2y8x3rb3"]
 
 [ext_resource type="Script" uid="uid://dydfhcjfsilo3" path="res://crankatron/crank.gd" id="1_kyvyh"]
-[ext_resource type="Texture2D" uid="uid://cc0n852pf4w47" path="res://crankatron/crank_ebay_137266843939_edited.png" id="2_h0tbr"]
+[ext_resource type="Texture2D" uid="uid://cc0n852pf4w47" path="res://crankatron/assets/crank_ebay_137266843939_edited.png" id="2_h0tbr"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ak333"]
 

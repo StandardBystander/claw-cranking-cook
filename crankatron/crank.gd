@@ -9,7 +9,7 @@ signal cranked(value: float)
 var is_pressed := false
 var click_offset := 0.0
 
-var angle_to_mouse:
+var angle_to_mouse: float:
 	get:
 		return global_position.angle_to_point(get_global_mouse_position())
 

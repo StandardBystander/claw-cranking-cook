@@ -30,7 +30,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 50
-theme_override_constants/margin_top = 100
+theme_override_constants/margin_top = 50
 theme_override_constants/margin_right = 50
 
 [node name="GridContainer" type="GridContainer" parent="SteelBG/MarginContainer" unique_id=434676530]
@@ -50,7 +50,15 @@ revolution_value = 0.393
 
 [node name="YRotCrank" parent="SteelBG/MarginContainer/GridContainer" unique_id=1765327845 instance=ExtResource("2_5rxej")]
 layout_mode = 2
-revolution_value = 0.262
+revolution_value = 0.524
+
+[node name="ExtensionCrank" parent="SteelBG/MarginContainer/GridContainer" unique_id=1118338012 instance=ExtResource("2_5rxej")]
+layout_mode = 2
+revolution_value = 0.333
+
+[node name="GripCrank" parent="SteelBG/MarginContainer/GridContainer" unique_id=1947115577 instance=ExtResource("2_5rxej")]
+layout_mode = 2
+revolution_value = 0.333
 
 [node name="SeperationPole" type="TextureRect" parent="." unique_id=59602251]
 z_index = -1
@@ -102,3 +110,5 @@ size = Vector3(7.036499, 1.8309937, 7.7147827)
 [connection signal="cranked" from="SteelBG/MarginContainer/GridContainer/ActionCrank" to="SubViewportContainer/SubViewport/Level/Crankatron" method="_on_action_crank_cranked"]
 [connection signal="cranked" from="SteelBG/MarginContainer/GridContainer/XRotCrank" to="SubViewportContainer/SubViewport/Level/Crankatron" method="_on_x_rot_crank_cranked"]
 [connection signal="cranked" from="SteelBG/MarginContainer/GridContainer/YRotCrank" to="SubViewportContainer/SubViewport/Level/Crankatron" method="_on_y_rot_crank_cranked"]
+[connection signal="cranked" from="SteelBG/MarginContainer/GridContainer/ExtensionCrank" to="SubViewportContainer/SubViewport/Level/Crankatron" method="_on_extension_crank_cranked"]
+[connection signal="cranked" from="SteelBG/MarginContainer/GridContainer/GripCrank" to="SubViewportContainer/SubViewport/Level/Crankatron" method="_on_grip_crank_cranked"]
