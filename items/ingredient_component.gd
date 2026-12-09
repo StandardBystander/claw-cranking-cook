@@ -10,8 +10,17 @@ extends Area3D
 
 
 func _ready() -> void:
+	var has_grab := false
+	var has_collider := get_child_count() > 0
+	
 	for sibling in get_parent().get_children():
-		if sibling is GrabComponent:
+		if not has_grab and sibling is GrabComponent:
 			grab_component = sibling
+		if not has_collider and sibling is CollisionShape3D:
+			add_child.call_deferred(sibling.duplicate())
+		
+		if has_grab and has_collider:
 			return
-	print("Warning: No grab component found. Defaulting to null.")
+	
+	if not has_grab:
+		print("Warning: No grab component found. Defaulting to null.")

@@ -13,6 +13,16 @@ extends Area3D
 var can_grab := true
 
 
+func _ready() -> void:
+	# Already has collider
+	if get_child_count() > 0:
+		return
+	
+	for sibling in get_parent().get_children():
+		if sibling is CollisionShape3D:
+			add_child.call_deferred(sibling.duplicate())
+
+
 func enter_grab(grab_sensor: Area3D) -> void:
 	if not can_grab:
 		return

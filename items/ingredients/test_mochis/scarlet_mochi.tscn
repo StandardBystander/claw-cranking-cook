@@ -9,12 +9,6 @@ radius = 0.159
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lqrpb"]
 albedo_color = Color(1, 0, 0.3333335, 1)
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_2bpoa"]
-radius = 0.159
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_7gs0q"]
-radius = 0.159
-
 [node name="ScarletMochi" type="RigidBody3D" unique_id=1466370592]
 collision_layer = 2
 
@@ -30,12 +24,6 @@ visual_node = NodePath("../CSGSphere3D")
 position_offset = Vector3(0.1, 0, 0)
 grab_threshold = 0.85
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="GrabComponent" unique_id=1224457488]
-shape = SubResource("SphereShape3D_2bpoa")
-
 [node name="IngredientComponent" parent="." unique_id=215984431 instance=ExtResource("2_2bpoa")]
 type = "Yellow Mochi"
 amount = 1
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="IngredientComponent" unique_id=1421036969]
-shape = SubResource("SphereShape3D_7gs0q")
