@@ -18,7 +18,7 @@ var extension: float:
 # Maps 0 to the claws being closed and 1 to fully opened
 var claw_grip: float:
 	get:
-		return (extender.get_child(1).rotation.y) / MAX_CLAW_ANGLE
+		return clampf((extender.get_child(1).rotation.y) / MAX_CLAW_ANGLE, 0, 1)
 	set(value):
 		value = clampf(value, 0, 1)
 		
