@@ -25,4 +25,4 @@ grab_threshold = 0.85
 
 [node name="IngredientComponent" parent="." unique_id=215984431 instance=ExtResource("2_2bpoa")]
 type = "Yellow Mochi"
-amount = 1
+amount = 1.0

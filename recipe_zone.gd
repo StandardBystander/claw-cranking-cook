@@ -5,7 +5,7 @@ extends Area3D
 @export var recipes: Array[Recipe]
 @export var making_seconds: float = 0.01
 
-var current_ingredients: Dictionary[String, int]
+var current_ingredients: Dictionary[String, float]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -90,3 +90,4 @@ func _on_making_timer_timeout() -> void:
 	for recipe in recipes:
 		if recipe.can_make(current_ingredients):
 			make(recipe)
+			return

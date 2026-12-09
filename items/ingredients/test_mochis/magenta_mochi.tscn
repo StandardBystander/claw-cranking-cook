@@ -24,4 +24,4 @@ grab_threshold = 0.5
 
 [node name="IngredientComponent" parent="." unique_id=215984431 instance=ExtResource("2_xvtlt")]
 type = "Magenta Mochi"
-amount = 1
+amount = 1.0

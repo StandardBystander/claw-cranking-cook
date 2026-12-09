@@ -20,19 +20,19 @@ metallic_specular = 1.0
 
 [sub_resource type="Resource" id="Resource_tklej"]
 script = ExtResource("9_yd342")
-required = Dictionary[String, int]({
-"Cyan Mochi": 1,
-"Magenta Mochi": 1,
-"Yellow Mochi": 1
+required = Dictionary[String, float]({
+"Cyan Mochi": 1.0,
+"Magenta Mochi": 1.0,
+"Yellow Mochi": 1.0
 })
 result = ExtResource("10_tklej")
 metadata/_custom_type_script = "uid://cbqn3217gu25x"
 
 [sub_resource type="Resource" id="Resource_yd342"]
 script = ExtResource("9_yd342")
-required = Dictionary[String, int]({
-"Magenta Mochi": 3,
-"Yellow Mochi": 1
+required = Dictionary[String, float]({
+"Magenta Mochi": 3.0,
+"Yellow Mochi": 1.0
 })
 result = ExtResource("11_tklej")
 metadata/_custom_type_script = "uid://cbqn3217gu25x"

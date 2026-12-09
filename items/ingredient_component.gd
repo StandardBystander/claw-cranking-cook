@@ -4,7 +4,7 @@ extends Area3D
 
 
 @export var type: String
-@export var amount: int
+@export var amount: float
 
 var grab_component: GrabComponent
 

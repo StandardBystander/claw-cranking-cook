@@ -25,4 +25,4 @@ grab_threshold = 0.7
 
 [node name="IngredientComponent" parent="." unique_id=215984431 instance=ExtResource("2_vqguf")]
 type = "White Mochi"
-amount = 3
+amount = 1.0
