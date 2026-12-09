@@ -21,7 +21,8 @@ material = SubResource("StandardMaterial3D_lqrpb")
 
 [node name="GrabComponent" parent="." unique_id=1363260739 node_paths=PackedStringArray("visual_node") instance=ExtResource("1_lqrpb")]
 visual_node = NodePath("../CSGSphere3D")
-grab_threshold = 0.5
+position_offset = Vector3(0.05, 0, 0)
+grab_threshold = 0.7
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="GrabComponent" unique_id=417275660]
 shape = SubResource("SphereShape3D_iyloh")

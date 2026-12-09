@@ -35,7 +35,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.699, 0, 0)
 transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0.699, 0, 0)
 
 [node name="GrabSensor" type="Area3D" parent="Camera3D/Base/Extender" unique_id=1437747779]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.77, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.785, 0, 0)
 collision_layer = 0
 collision_mask = 2
 
