@@ -7,6 +7,9 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sps4m"]
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_4r0qh"]
+radius = 0.15
+
 [node name="Crankatron" type="CharacterBody3D" unique_id=2028706568]
 script = ExtResource("1_w1os4")
 
@@ -17,14 +20,14 @@ shape = SubResource("CapsuleShape3D_sps4m")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=294758155]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 
-[node name="Base" parent="." unique_id=381151991 instance=ExtResource("2_8h2p8")]
-transform = Transform3D(-0.22145586, 0, 0.97517025, 0.22813815, 0.9722492, 0.05180893, -0.9481086, 0.233947, -0.2153103, 0.27276605, 1.253523, -0.8438628)
+[node name="Base" parent="Camera3D" unique_id=381151991 instance=ExtResource("2_8h2p8")]
+transform = Transform3D(-0.22145586, 0, 0.97517025, 0.22813815, 0.9722492, 0.05180893, -0.9481086, 0.233947, -0.2153103, 0.27276605, -0.44647706, -0.8438628)
 
-[node name="Extender" parent="Base" unique_id=1229930673 instance=ExtResource("3_ndw6s")]
+[node name="Extender" parent="Camera3D/Base" unique_id=1229930673 instance=ExtResource("3_ndw6s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.699, 0, 0)
 
-[node name="RightClaw" parent="Base/Extender" unique_id=2040561818 instance=ExtResource("4_ybnt4")]
+[node name="RightClaw" parent="Camera3D/Base/Extender" unique_id=2040561818 instance=ExtResource("4_ybnt4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.699, 0, 0)
 
-[node name="LeftClaw" parent="Base/Extender" unique_id=148676103 instance=ExtResource("4_ybnt4")]
+[node name="LeftClaw" parent="Camera3D/Base/Extender" unique_id=148676103 instance=ExtResource("4_ybnt4")]
 transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0.699, 0, 0)

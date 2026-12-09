@@ -8,17 +8,17 @@ const MAX_CLAW_ANGLE = deg_to_rad(45)
 # Maps 0 to the extender being fully retracted and 1 to fully extended
 var extension: float:
 	get:
-		return (EXTENSION_LENGTH + $Base/Extender.position.x) / EXTENSION_LENGTH
+		return (EXTENSION_LENGTH + $Camera3D/Base/Extender.position.x) / EXTENSION_LENGTH
 	set(value):
-		$Base/Extender.position.x = (1 - value) * -EXTENSION_LENGTH
+		$Camera3D/Base/Extender.position.x = (1 - value) * -EXTENSION_LENGTH
 
 # Maps 0 to the claws being closed and 1 to fully opened
 var claw_grip: float:
 	get:
-		return $Base/Extender/LeftClaw.rotation.y / MAX_CLAW_ANGLE
+		return $Camera3D/Base/Extender/LeftClaw.rotation.y / MAX_CLAW_ANGLE
 	set(value):
-		$Base/Extender/LeftClaw.rotation.y = value * MAX_CLAW_ANGLE
-		$Base/Extender/RightClaw.rotation.y = -value * MAX_CLAW_ANGLE
+		$Camera3D/Base/Extender/LeftClaw.rotation.y = value * MAX_CLAW_ANGLE
+		$Camera3D/Base/Extender/RightClaw.rotation.y = -value * MAX_CLAW_ANGLE
 
 
 func _physics_process(delta: float) -> void:
@@ -43,8 +43,10 @@ func _on_action_crank_cranked(_value: float) -> void:
 
 
 func _on_x_rot_crank_cranked(value: float) -> void:
-	rotation.x += value
-	rotation.x = clampf(rotation.x, -PI / 4, PI / 4)
+	var camera = $Camera3D
+	
+	camera.rotation.x += value
+	camera.rotation.x = clampf(camera.rotation.x, -PI / 2, PI / 2)
 
 
 func _on_y_rot_crank_cranked(value: float) -> void:
