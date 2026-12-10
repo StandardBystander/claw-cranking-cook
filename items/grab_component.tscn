@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://88nqlqbko45g"]
 
-[ext_resource type="Script" uid="uid://jfn14y41pk62" path="res://items/grab_component.gd" id="1_sqkqh"]
+[ext_resource type="Script" uid="uid://jfn14y41pk62" path="res://items/grab_component.gd" id="1_8xfqd"]
 
 [node name="GrabComponent" type="Area3D" unique_id=1363260739]
 collision_layer = 2
-collision_mask = 0
-monitoring = false
-script = ExtResource("1_sqkqh")
+collision_mask = 4
+script = ExtResource("1_8xfqd")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

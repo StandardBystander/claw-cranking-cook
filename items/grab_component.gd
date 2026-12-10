@@ -8,8 +8,8 @@ extends Area3D
 		"-360,360,0.1,or_greater,or_less,radians") var rotation_offset: Vector3
 
 @export_range(0, 1) var grab_threshold: float
+@export var can_grab := true
 
-var can_grab := true
 var ingredient_component: IngredientComponent
 
 
@@ -68,3 +68,15 @@ func exit_grab(grab_sensor: GrabSensor) -> void:
 		(get_parent() as RigidBody3D).freeze = false
 	
 	get_parent().reparent(grab_sensor.wielder.get_parent())
+
+
+# Since grabComponent can only detect the player physics
+# layer, this should only be activated by ClawSensor
+
+
+func _on_area_entered(_area: Area3D) -> void:
+	print("can grab ", get_parent().name)
+
+
+func _on_area_exited(_area: Area3D) -> void:
+	print("cant grab ", get_parent().name)
