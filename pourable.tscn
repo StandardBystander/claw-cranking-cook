@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dnb8oyegrgc7c"]
+
+[ext_resource type="Script" uid="uid://clf4vk6706ey7" path="res://pourable.gd" id="1_8sje4"]
+[ext_resource type="PackedScene" uid="uid://duoml5xwkadbh" path="res://items/ingredient_component.tscn" id="2_lnb5x"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lnb5x"]
+transparency = 3
+alpha_hash_scale = 1.0
+alpha_antialiasing_mode = 0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_4r0qh"]
+height = 0.005
+radius = 0.01
+
+[node name="Pourable" type="RigidBody3D" unique_id=1482904923]
+collision_layer = 32
+collision_mask = 49
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_8sje4")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=844125088]
+radius = 0.01
+height = 0.005
+sides = 16
+material = SubResource("StandardMaterial3D_lnb5x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=998147837]
+shape = SubResource("CylinderShape3D_4r0qh")
+
+[node name="IngredientComponent" parent="." unique_id=215984431 instance=ExtResource("2_lnb5x")]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
