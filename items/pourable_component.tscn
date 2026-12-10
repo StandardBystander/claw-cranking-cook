@@ -20,3 +20,10 @@ visible = false
 radius = 0.01
 height = 3.0
 material = SubResource("StandardMaterial3D_q3ykf")
+
+[node name="RecipeZoneDetector" type="RayCast3D" parent="SpillVector" unique_id=831098632]
+target_position = Vector3(0, -3, 0)
+collision_mask = 16
+hit_from_inside = true
+collide_with_areas = true
+collide_with_bodies = false

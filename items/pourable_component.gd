@@ -14,6 +14,7 @@ var lid_normal: Vector3:
 
 @onready var spill_vector: RayCast3D = $SpillVector
 @onready var spill: CSGCylinder3D = $SpillVector/Spill
+@onready var recipe_zone_detector: RayCast3D = $SpillVector/RecipeZoneDetector
 
 @onready var pourable_instance = preload("res://pourable.tscn")
 
@@ -97,8 +98,12 @@ func _pour(amount: float):
 	
 	var spill_point := spill_vector.get_collision_point()
 	
-	if surface is Pourable:
+	if surface is Pourable and (surface as Pourable).ingredient.type == ingredient.type:
 		(surface as Pourable).milliliters += amount
+		
+		var recipe_zone: Object = recipe_zone_detector.get_collider()
+		if recipe_zone != null and recipe_zone is RecipeZone:
+			(recipe_zone as RecipeZone).current_ingredients[ingredient.type] += amount
 	else:
 		var pourable: Pourable = pourable_instance.instantiate()
 		

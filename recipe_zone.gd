@@ -1,4 +1,5 @@
 @icon("res://addons/at-icons/node3d/knife.svg")
+class_name RecipeZone
 extends Area3D
 
 
@@ -49,6 +50,7 @@ func _on_area_entered(area: Area3D) -> void:
 		return
 	
 	var ingredient: IngredientComponent = area as IngredientComponent
+	
 	
 	if ingredient.type in current_ingredients:
 		current_ingredients[ingredient.type] += ingredient.amount
