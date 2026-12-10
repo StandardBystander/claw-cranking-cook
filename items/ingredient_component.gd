@@ -16,11 +16,10 @@ func _ready() -> void:
 	for sibling in get_parent().get_children():
 		if not has_grab and sibling is GrabComponent:
 			grab_component = sibling
+			has_grab = true
 		if not has_collider and sibling is CollisionShape3D:
 			add_child.call_deferred(sibling.duplicate())
+			has_collider = true
 		
 		if has_grab and has_collider:
 			return
-	
-	if not has_grab:
-		print("Warning: No grab component found. Defaulting to null.")

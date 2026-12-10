@@ -20,14 +20,19 @@ func _ready() -> void:
 	for sibling in get_parent().get_children():
 		if not has_ingredient and sibling is IngredientComponent:
 			ingredient_component = sibling
+			has_ingredient = true
 		if not has_collider and sibling is CollisionShape3D:
 			add_child.call_deferred(sibling.duplicate())
+			has_collider = true
 		
 		if has_ingredient and has_collider:
 			return
 	
 	if not has_ingredient:
-		print("Warning: No ingredient component found. Defaulting to null.")
+		print(
+			get_parent().name, "/", name,
+			" Warning: No ingredient component found. Defaulting to null."
+		)
 
 
 func enter_grab(grab_sensor: Area3D) -> void:
