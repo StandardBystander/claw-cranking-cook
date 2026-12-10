@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cjikiqjgpluun"]
+
+[ext_resource type="PackedScene" uid="uid://djhl4ohkgds11" path="res://crankatron/crankatron.tscn" id="1_ctfdd"]
+[ext_resource type="PackedScene" uid="uid://bo4h0hqikji2l" path="res://static/assets/kitchen.glb" id="2_bffv1"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_4r0qh"]
+
+[node name="MainLevel" type="Node3D" unique_id=33983576]
+
+[node name="Crankatron" parent="." unique_id=2028706568 instance=ExtResource("1_ctfdd")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.3, 0, 1.5)
+
+[node name="Kitchen" parent="." unique_id=227760590 instance=ExtResource("2_bffv1")]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=945293498]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1055887908]
+shape = SubResource("WorldBoundaryShape3D_4r0qh")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Floor" unique_id=142755195]
+size = Vector3(1000, 0, 1000)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1311042182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)

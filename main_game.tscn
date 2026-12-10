@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://dtxljpq46158y"]
+
+[ext_resource type="Texture2D" uid="uid://cbvs2eupqjdbg" path="res://steel_wall_wanzhigalvanized_black_rust.jpg" id="1_6bm6p"]
+[ext_resource type="PackedScene" uid="uid://bbxwc2y8x3rb3" path="res://crankatron/crank.tscn" id="2_dugkq"]
+[ext_resource type="Texture2D" uid="uid://daa3mxxb37cik" path="res://steel_pole_sgarmaturen_galvanized_4m.png" id="3_2pltu"]
+[ext_resource type="PackedScene" uid="uid://cjikiqjgpluun" path="res://static/main_level.tscn" id="4_f52ns"]
+
+[node name="MainGame" type="HBoxContainer" unique_id=1020173049]
+custom_minimum_size = Vector2(360, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="SteelBG" type="TextureRect" parent="." unique_id=1156422083]
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+texture = ExtResource("1_6bm6p")
+expand_mode = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="SteelBG" unique_id=590146646]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+
+[node name="GridContainer" type="GridContainer" parent="SteelBG/MarginContainer" unique_id=434676530]
+layout_mode = 2
+columns = 2
+
+[node name="MovementCrank" parent="SteelBG/MarginContainer/GridContainer" unique_id=1086288714 instance=ExtResource("2_dugkq")]
+layout_mode = 2
+
+[node name="ClawRotCrank" parent="SteelBG/MarginContainer/GridContainer" unique_id=1761513966 instance=ExtResource("2_dugkq")]
+layout_mode = 2
+revolution_value = 1.047
+
+[node name="YRotCrank" parent="SteelBG/MarginContainer/GridContainer" unique_id=1765327845 instance=ExtResource("2_dugkq")]
+layout_mode = 2
+revolution_value = 0.785
+
+[node name="XRotCrank" parent="SteelBG/MarginContainer/GridContainer" unique_id=1534063349 instance=ExtResource("2_dugkq")]
+layout_mode = 2
+revolution_value = 0.393
+
+[node name="ExtensionCrank" parent="SteelBG/MarginContainer/GridContainer" unique_id=1118338012 instance=ExtResource("2_dugkq")]
+layout_mode = 2
+revolution_value = 0.333
+
+[node name="GripCrank" parent="SteelBG/MarginContainer/GridContainer" unique_id=1947115577 instance=ExtResource("2_dugkq")]
+layout_mode = 2
+revolution_value = 0.333
+
+[node name="SeperationPole" type="TextureRect" parent="." unique_id=59602251]
+z_index = -1
+custom_maximum_size = Vector2(50, -1)
+layout_mode = 2
+size_flags_horizontal = 8
+texture = ExtResource("3_2pltu")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=909129840]
+layout_mode = 2
+size_flags_horizontal = 3
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=524538338]
+handle_input_locally = false
+size = Vector2i(702, 648)
+render_target_update_mode = 4
+
+[node name="MainLevel" parent="SubViewportContainer/SubViewport" unique_id=33983576 instance=ExtResource("4_f52ns")]
+
+[connection signal="cranked" from="SteelBG/MarginContainer/GridContainer/MovementCrank" to="SubViewportContainer/SubViewport/MainLevel/Crankatron" method="_on_movement_crank_cranked"]
+[connection signal="cranked" from="SteelBG/MarginContainer/GridContainer/ClawRotCrank" to="SubViewportContainer/SubViewport/MainLevel/Crankatron" method="_on_claw_rot_crank_cranked"]
+[connection signal="cranked" from="SteelBG/MarginContainer/GridContainer/YRotCrank" to="SubViewportContainer/SubViewport/MainLevel/Crankatron" method="_on_y_rot_crank_cranked"]
+[connection signal="cranked" from="SteelBG/MarginContainer/GridContainer/XRotCrank" to="SubViewportContainer/SubViewport/MainLevel/Crankatron" method="_on_x_rot_crank_cranked"]
+[connection signal="cranked" from="SteelBG/MarginContainer/GridContainer/ExtensionCrank" to="SubViewportContainer/SubViewport/MainLevel/Crankatron" method="_on_extension_crank_cranked"]
+[connection signal="cranked" from="SteelBG/MarginContainer/GridContainer/GripCrank" to="SubViewportContainer/SubViewport/MainLevel/Crankatron" method="_on_grip_crank_cranked"]
+
+[editable path="SubViewportContainer/SubViewport/MainLevel"]
