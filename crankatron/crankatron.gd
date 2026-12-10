@@ -5,9 +5,9 @@ const SPEED := 3.0
 const SLOWDOWN_SECS := 0.2
 const MOVEMENT_SENSITIVITY = 0.0005
 
-const EXTENSION_LENGTH := 0.69939
+const EXTENSION_LENGTH := 0.34969
 const MAX_CLAW_ANGLE := deg_to_rad(45)
-const CLAW_USE_THRESHOLD := 0.04
+const CLAW_USE_THRESHOLD := 0.12
 
 # Maps 0 to the extender being fully retracted and 1 to fully extended
 var extension: float:

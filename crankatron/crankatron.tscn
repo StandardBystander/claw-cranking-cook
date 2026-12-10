@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://di50p37ikjdsp" path="res://crankatron/grab_sensor.gd" id="5_l2qpq"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sps4m"]
+radius = 0.4
+height = 1.7
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_4r0qh"]
 radius = 0.15
@@ -16,26 +18,26 @@ collision_layer = 0
 script = ExtResource("1_w1os4")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=559398396]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
 shape = SubResource("CapsuleShape3D_sps4m")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=294758155]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.7, 0)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.5, 0)
 
 [node name="Base" parent="Camera3D" unique_id=381151991 instance=ExtResource("2_8h2p8")]
 transform = Transform3D(-0.22145586, 0, 0.97517025, 0.22813815, 0.9722492, 0.05180893, -0.9481086, 0.233947, -0.2153103, 0.27276605, -0.44647706, -0.8438628)
 
 [node name="Extender" parent="Camera3D/Base" unique_id=1229930673 instance=ExtResource("3_ndw6s")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.699, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.349, 0, 0)
 
 [node name="LeftClaw" parent="Camera3D/Base/Extender" unique_id=148676103 instance=ExtResource("4_ybnt4")]
-transform = Transform3D(1.0000004, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000004, 0.69900006, 0, 1.7881393e-07)
+transform = Transform3D(1.0000004, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000004, 0.35, 0, 0)
 
 [node name="RightClaw" parent="Camera3D/Base/Extender" unique_id=2040561818 instance=ExtResource("4_ybnt4")]
-transform = Transform3D(1.0000005, -8.742282e-08, -8.742282e-08, -8.742282e-08, -1.0000005, 0, -8.742282e-08, 7.642745e-15, -1.0000005, 0.69900006, -1.1920929e-07, 2.3841858e-07)
+transform = Transform3D(1.0000005, -8.742282e-08, -8.742282e-08, -8.742282e-08, -1.0000005, 0, -8.742282e-08, 7.642745e-15, -1.0000005, 0.35, 0, 0)
 
 [node name="GrabSensor" type="Area3D" parent="Camera3D/Base/Extender" unique_id=1437747779]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.785, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.436, 0, 0)
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("5_l2qpq")
