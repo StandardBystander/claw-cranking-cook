@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dnb8oyegrgc7c"]
 
-[ext_resource type="Script" uid="uid://clf4vk6706ey7" path="res://pourable.gd" id="1_8sje4"]
-[ext_resource type="PackedScene" uid="uid://duoml5xwkadbh" path="res://items/ingredient_component.tscn" id="2_lnb5x"]
+[ext_resource type="Script" uid="uid://clf4vk6706ey7" path="res://items/ingredients/pourable/pourable.gd" id="1_8sje4"]
+[ext_resource type="PackedScene" uid="uid://duoml5xwkadbh" path="res://items/ingredients/ingredient_component.tscn" id="2_lnb5x"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lnb5x"]
 transparency = 3

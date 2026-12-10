@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dytol46h6bxrd"]
+
+[ext_resource type="PackedScene" uid="uid://88nqlqbko45g" path="res://items/grab_component.tscn" id="1_fw7n0"]
+[ext_resource type="PackedScene" uid="uid://duoml5xwkadbh" path="res://items/ingredients/ingredient_component.tscn" id="2_sn3eq"]
+[ext_resource type="PackedScene" uid="uid://bsxywl5bpqnbe" path="res://items/ingredients/pourable/pourable_component.tscn" id="3_fmm41"]
+[ext_resource type="Script" uid="uid://cvgyp4hqo0kfc" path="res://items/ingredients/pourable/pour_data.gd" id="4_b1wlj"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_4r0qh"]
+height = 0.15
+radius = 0.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pbvm6"]
+metallic = 1.0
+metallic_specular = 1.0
+
+[sub_resource type="Resource" id="Resource_0im1f"]
+script = ExtResource("4_b1wlj")
+surface_tension = 15.0
+color = Color(0.81, 0.75654, 0.6318, 1)
+viscosity = 1.75
+metadata/_custom_type_script = "uid://cvgyp4hqo0kfc"
+
+[node name="TestCan" type="RigidBody3D" unique_id=203119576]
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=455422004]
+shape = SubResource("CylinderShape3D_4r0qh")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=466032688]
+radius = 0.05
+height = 0.15
+material = SubResource("StandardMaterial3D_pbvm6")
+
+[node name="GrabComponent" parent="." unique_id=1363260739 instance=ExtResource("1_fw7n0")]
+position_offset = Vector3(0.06, 0, 0)
+grab_threshold = 0.2
+
+[node name="IngredientComponent" parent="." unique_id=215984431 instance=ExtResource("2_sn3eq")]
+type = "Magic Milk"
+amount = 499.0
+
+[node name="FluidContainerComponent" parent="." unique_id=1782329196 instance=ExtResource("3_fmm41")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0)
+volume = 500.0
+radius = 0.05
+pour_data = SubResource("Resource_0im1f")

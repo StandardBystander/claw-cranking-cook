@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://duoml5xwkadbh"]
 
-[ext_resource type="Script" uid="uid://b1brtlfuxc6ok" path="res://items/ingredient_component.gd" id="1_j3me8"]
+[ext_resource type="Script" uid="uid://b1brtlfuxc6ok" path="res://items/ingredients/ingredient_component.gd" id="1_j3me8"]
 
 [node name="IngredientComponent" type="Area3D" unique_id=215984431]
 collision_layer = 8

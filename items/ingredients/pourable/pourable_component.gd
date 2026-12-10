@@ -16,7 +16,7 @@ var lid_normal: Vector3:
 @onready var spill: CSGCylinder3D = $SpillVector/Spill
 @onready var recipe_zone_detector: RayCast3D = $SpillVector/RecipeZoneDetector
 
-@onready var pourable_instance = preload("res://pourable.tscn")
+@onready var pourable_instance = preload("res://items/ingredients/pourable/pourable.tscn")
 
 
 func _ready() -> void:

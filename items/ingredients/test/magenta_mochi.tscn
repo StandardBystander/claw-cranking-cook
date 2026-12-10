@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b3a6hxdn11wn4"]
 
 [ext_resource type="PackedScene" uid="uid://88nqlqbko45g" path="res://items/grab_component.tscn" id="1_ru70a"]
-[ext_resource type="PackedScene" uid="uid://duoml5xwkadbh" path="res://items/ingredient_component.tscn" id="2_xvtlt"]
+[ext_resource type="PackedScene" uid="uid://duoml5xwkadbh" path="res://items/ingredients/ingredient_component.tscn" id="2_xvtlt"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_4r0qh"]
 radius = 0.1

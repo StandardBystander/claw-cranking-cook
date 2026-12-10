@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://bi035pb60aoqa"]
+
+[ext_resource type="PackedScene" uid="uid://djhl4ohkgds11" path="res://crankatron/crankatron.tscn" id="1_ru7tf"]
+[ext_resource type="PackedScene" uid="uid://uprsr68uavcf" path="res://items/ingredients/test/cyan_mochi.tscn" id="2_tgfge"]
+[ext_resource type="PackedScene" uid="uid://b3a6hxdn11wn4" path="res://items/ingredients/test/magenta_mochi.tscn" id="3_pew4b"]
+[ext_resource type="PackedScene" uid="uid://binpnerurmyvr" path="res://items/ingredients/test/yellow_mochi.tscn" id="4_l0knq"]
+[ext_resource type="PackedScene" uid="uid://dytol46h6bxrd" path="res://items/ingredients/test/test_can.tscn" id="5_ll8wt"]
+[ext_resource type="PackedScene" uid="uid://ch28f4f6mr4mn" path="res://recipe_zone.tscn" id="6_7tctb"]
+[ext_resource type="Script" uid="uid://cbqn3217gu25x" path="res://recipe.gd" id="7_e1p7x"]
+[ext_resource type="PackedScene" uid="uid://di3xask33f406" path="res://items/ingredients/test/white_mochi.tscn" id="8_38h2u"]
+[ext_resource type="PackedScene" uid="uid://bea466l06eym3" path="res://items/ingredients/test/scarlet_mochi.tscn" id="9_a60cl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4r0qh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pbvm6"]
+metallic = 1.0
+metallic_specular = 1.0
+
+[sub_resource type="Resource" id="Resource_tklej"]
+script = ExtResource("7_e1p7x")
+required = Dictionary[String, float]({
+"Cyan Mochi": 1.0,
+"Magenta Mochi": 1.0,
+"Yellow Mochi": 1.0
+})
+result = ExtResource("8_38h2u")
+metadata/_custom_type_script = "uid://cbqn3217gu25x"
+
+[sub_resource type="Resource" id="Resource_yd342"]
+script = ExtResource("7_e1p7x")
+required = Dictionary[String, float]({
+"Magenta Mochi": 3.0,
+"Yellow Mochi": 1.0
+})
+result = ExtResource("9_a60cl")
+metadata/_custom_type_script = "uid://cbqn3217gu25x"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yd342"]
+size = Vector3(1, 0.5, 1)
+
+[node name="TestLevel" type="Node3D" unique_id=1326879054]
+
+[node name="Crankatron" parent="." unique_id=2028706568 instance=ExtResource("1_ru7tf")]
+
+[node name="Ceiling" type="StaticBody3D" parent="." unique_id=1877435132]
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 10, 0, 5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ceiling" unique_id=36067246]
+shape = SubResource("BoxShape3D_4r0qh")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Ceiling" unique_id=1722194970]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1968319618]
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 10, 0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1852352686]
+shape = SubResource("BoxShape3D_4r0qh")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Floor" unique_id=1231575254]
+
+[node name="Wall1" type="StaticBody3D" parent="." unique_id=800278783]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 1, 0, 0, 5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall1" unique_id=425998061]
+shape = SubResource("BoxShape3D_4r0qh")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Wall1" unique_id=965441722]
+
+[node name="Wall2" type="StaticBody3D" parent="." unique_id=32045348]
+transform = Transform3D(-4.3711384e-07, 0, 0.99999994, 0, 9.999999, 0, -10, 0, -4.371139e-08, 5, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall2" unique_id=1521658397]
+shape = SubResource("BoxShape3D_4r0qh")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Wall2" unique_id=1691879453]
+
+[node name="Wall3" type="StaticBody3D" parent="." unique_id=1477543481]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 1, 0, 0, -5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall3" unique_id=1935936166]
+shape = SubResource("BoxShape3D_4r0qh")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Wall3" unique_id=2144192234]
+
+[node name="Wall4" type="StaticBody3D" parent="." unique_id=1995526043]
+transform = Transform3D(-4.3711384e-07, 0, 0.99999994, 0, 9.999999, 0, -10, 0, -4.371139e-08, -5, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall4" unique_id=220029226]
+shape = SubResource("BoxShape3D_4r0qh")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Wall4" unique_id=1332193375]
+
+[node name="Desk" type="StaticBody3D" parent="." unique_id=926077368]
+transform = Transform3D(4, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 4)
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Desk" unique_id=959590731]
+shape = SubResource("BoxShape3D_4r0qh")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Desk" unique_id=1816102456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5412135e-05, 0, 1.859665e-05)
+
+[node name="CyanMochi" parent="." unique_id=595705017 instance=ExtResource("2_tgfge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4769781, 2.9343843, 3.6974883)
+
+[node name="MagentaMochi" parent="." unique_id=775448843 instance=ExtResource("3_pew4b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9690939, 2.9343843, 3.6974883)
+
+[node name="MagentaMochi2" parent="." unique_id=103012577 instance=ExtResource("3_pew4b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9690939, 2.9343843, 4.006808)
+
+[node name="MagentaMochi3" parent="." unique_id=1046317079 instance=ExtResource("3_pew4b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05827558, 2.9343843, 4.006808)
+
+[node name="YellowMochi" parent="." unique_id=1466370592 instance=ExtResource("4_l0knq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5871502, 2.9343843, 4.013668)
+
+[node name="YellowMochi2" parent="." unique_id=1624385885 instance=ExtResource("4_l0knq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2633935, 2.9343843, 3.2892427)
+
+[node name="YellowMochi3" parent="." unique_id=1165394238 instance=ExtResource("4_l0knq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64528334, 2.9343843, 4.003039)
+
+[node name="TestCan" parent="." unique_id=203119576 instance=ExtResource("5_ll8wt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20204395, 1.4906371, 3.4964397)
+
+[node name="MochiMaker" type="StaticBody3D" parent="." unique_id=1927732905]
+transform = Transform3D(1, 0, 0, 0, 0.2, 0, 0, 0, 1, -1.293, 1, 3.697)
+collision_layer = 17
+collision_mask = 5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MochiMaker" unique_id=1558196409]
+shape = SubResource("BoxShape3D_4r0qh")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="MochiMaker" unique_id=1639897732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5412135e-05, 0, 1.859665e-05)
+material = SubResource("StandardMaterial3D_pbvm6")
+
+[node name="RecipeZone" parent="MochiMaker" unique_id=749811164 instance=ExtResource("6_7tctb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7053318, 0)
+recipes = Array[ExtResource("7_e1p7x")]([SubResource("Resource_tklej"), SubResource("Resource_yd342")])
+making_seconds = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MochiMaker/RecipeZone" unique_id=1146094156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.054786682, 0)
+shape = SubResource("BoxShape3D_yd342")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=702821744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+light_energy = 5.0
+omni_range = 30.0
+omni_attenuation = 2.0
