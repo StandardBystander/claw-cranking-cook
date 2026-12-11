@@ -45,6 +45,17 @@ func make(recipe: Recipe) -> void:
 	get_parent().add_sibling.call_deferred(result)
 
 
+func check_recipes() -> void:
+	for recipe in recipes:
+		if recipe.can_make(current_ingredients):
+			for ingredient_area in get_overlapping_areas():
+				ingredient_area = ingredient_area as IngredientComponent
+				if ingredient_area.grab_component != null:
+					(ingredient_area as IngredientComponent).grab_component.can_grab = false
+			
+			$MakingTimer.start()
+
+
 func _on_area_entered(area: Area3D) -> void:
 	if area is not IngredientComponent:
 		return
@@ -57,14 +68,7 @@ func _on_area_entered(area: Area3D) -> void:
 	else:
 		current_ingredients[ingredient.type] = ingredient.amount
 	
-	for recipe in recipes:
-		if recipe.can_make(current_ingredients):
-			for ingredient_area in get_overlapping_areas():
-				ingredient_area = ingredient_area as IngredientComponent
-				if ingredient_area.grab_component != null:
-					(ingredient_area as IngredientComponent).grab_component.can_grab = false
-			
-			$MakingTimer.start()
+	check_recipes()
 
 
 func _on_area_exited(area: Area3D) -> void:
