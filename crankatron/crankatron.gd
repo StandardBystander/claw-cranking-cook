@@ -75,7 +75,7 @@ func _on_x_rot_crank_cranked(value: float) -> void:
 
 
 func _on_extension_crank_cranked(value: float) -> void:
-	if claw.object != null and extension + value < CLAW_USE_THRESHOLD:
+	if claw.object != null and value < 0 and extension + value < CLAW_USE_THRESHOLD:
 		return
 	
 	extension += value
