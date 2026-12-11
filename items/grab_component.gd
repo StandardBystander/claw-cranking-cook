@@ -27,12 +27,6 @@ func _ready() -> void:
 		
 		if has_ingredient and has_collider:
 			return
-	
-	if not has_ingredient:
-		print(
-			get_parent().name, "/", name,
-			" Warning: No ingredient component found. Defaulting to null."
-		)
 
 
 func enter_grab(grab_sensor: Area3D) -> void:
@@ -57,7 +51,7 @@ func enter_grab(grab_sensor: Area3D) -> void:
 	get_parent_node_3d().rotation = rotation_offset
 
 
-func exit_grab(grab_sensor: GrabSensor) -> void:
+func exit_grab() -> void:
 	if not can_grab:
 		return
 	
@@ -67,7 +61,7 @@ func exit_grab(grab_sensor: GrabSensor) -> void:
 	if get_parent() is RigidBody3D:
 		(get_parent() as RigidBody3D).freeze = false
 	
-	get_parent().reparent(grab_sensor.wielder.get_parent())
+	get_parent().reparent(Global.level)
 
 
 # Since grabComponent can only detect the player physics
@@ -75,8 +69,8 @@ func exit_grab(grab_sensor: GrabSensor) -> void:
 
 
 func _on_area_entered(_area: Area3D) -> void:
-	print("can grab ", get_parent().name)
+	print("grabbing: ", get_parent().name, "/", name)
 
 
 func _on_area_exited(_area: Area3D) -> void:
-	print("cant grab ", get_parent().name)
+	pass

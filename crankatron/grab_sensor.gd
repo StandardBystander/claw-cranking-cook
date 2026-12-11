@@ -9,10 +9,7 @@ var object: GrabComponent:
 		return _object
 	set(value):
 		if _object != null:
-			object.exit_grab(self)
+			object.exit_grab()
 		if value != null:
 			value.enter_grab(self)
 		_object = value
-
-# Grab sensor > Extender > Base > Camera3D > Crankatron
-@onready var wielder: Node3D = get_parent().get_parent().get_parent().get_parent()

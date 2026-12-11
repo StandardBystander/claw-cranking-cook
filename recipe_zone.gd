@@ -40,9 +40,9 @@ func make(recipe: Recipe) -> void:
 				break
 	
 	var result = recipe.result.instantiate() as Node3D
-	result.position = global_position
+	result.position = ingredient_nodes[0].global_position
 	
-	get_parent().add_sibling.call_deferred(result)
+	Global.level.add_child.call_deferred(result)
 
 
 func check_recipes() -> void:

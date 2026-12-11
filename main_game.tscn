@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dtxljpq46158y"]
 
 [ext_resource type="Texture2D" uid="uid://cbvs2eupqjdbg" path="res://steel_wall_wanzhigalvanized_black_rust.jpg" id="1_6bm6p"]
+[ext_resource type="Script" uid="uid://d0mxrqkg36ei7" path="res://main_game.gd" id="1_dugkq"]
 [ext_resource type="PackedScene" uid="uid://bbxwc2y8x3rb3" path="res://crankatron/crank.tscn" id="2_dugkq"]
 [ext_resource type="Texture2D" uid="uid://daa3mxxb37cik" path="res://steel_pole_sgarmaturen_galvanized_4m.png" id="3_2pltu"]
 [ext_resource type="PackedScene" uid="uid://cjikiqjgpluun" path="res://static/main_level.tscn" id="4_f52ns"]
@@ -13,6 +14,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 0
+script = ExtResource("1_dugkq")
 
 [node name="SteelBG" type="TextureRect" parent="." unique_id=1156422083]
 custom_maximum_size = Vector2(400, -1)

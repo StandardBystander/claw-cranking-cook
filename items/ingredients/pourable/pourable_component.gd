@@ -111,13 +111,7 @@ func _pour(amount: float):
 		pourable.position = spill_point
 		pourable.pour_data = pour_data
 		
-		# This component's user's parent
-		var grandparent: Node3D = get_parent().get_parent()
-		
-		if grandparent is GrabSensor:
-			(grandparent as GrabSensor).wielder.add_sibling.call_deferred(pourable)
-		else:
-			grandparent.add_sibling.call_deferred(pourable)
+		Global.level.add_child.call_deferred(pourable)
 		
 		pourable.ready.connect(
 			func(): 
