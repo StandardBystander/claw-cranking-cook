@@ -32,6 +32,8 @@ func _ready() -> void:
 	for sibling in get_parent().get_children():
 		if sibling is IngredientComponent:
 			ingredient = sibling
+			# Ensure you can't just yeet a whole bottle/bag into a recipe
+			ingredient.monitorable = false
 			return
 	
 	print(
@@ -103,7 +105,7 @@ func _pour(amount: float):
 		
 		var recipe_zone: Object = recipe_zone_detector.get_collider()
 		if recipe_zone != null and recipe_zone is RecipeZone:
-			(recipe_zone as RecipeZone).current_ingredients[ingredient.type] += amount
+			(recipe_zone as RecipeZone).add_ingredient(ingredient.type, amount)
 			(recipe_zone as RecipeZone).check_recipes()
 	else:
 		var pourable: Pourable = pourable_instance.instantiate()

@@ -45,6 +45,16 @@ func make(recipe: Recipe) -> void:
 	Global.level.add_child.call_deferred(result)
 
 
+func add_ingredient(type: String, amount: float):
+	if type in current_ingredients:
+		current_ingredients[type] += amount
+	else:
+		current_ingredients[type] = amount
+	
+	print(current_ingredients)
+	check_recipes()
+
+
 func check_recipes() -> void:
 	for recipe in recipes:
 		if recipe.can_make(current_ingredients):
@@ -60,15 +70,8 @@ func _on_area_entered(area: Area3D) -> void:
 	if area is not IngredientComponent:
 		return
 	
-	var ingredient: IngredientComponent = area as IngredientComponent
-	
-	
-	if ingredient.type in current_ingredients:
-		current_ingredients[ingredient.type] += ingredient.amount
-	else:
-		current_ingredients[ingredient.type] = ingredient.amount
-	
-	check_recipes()
+	var ingredient = area as IngredientComponent
+	add_ingredient(ingredient.type, ingredient.amount)
 
 
 func _on_area_exited(area: Area3D) -> void:
