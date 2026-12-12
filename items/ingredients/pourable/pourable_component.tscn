@@ -3,9 +3,7 @@
 [ext_resource type="Script" uid="uid://eyppd37nh5bf" path="res://items/ingredients/pourable/pourable_component.gd" id="1_2au1u"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q3ykf"]
-transparency = 3
-alpha_hash_scale = 1.0
-alpha_antialiasing_mode = 0
+transparency = 1
 
 [node name="PourableComponent" type="Node3D" unique_id=1782329196]
 script = ExtResource("1_2au1u")
