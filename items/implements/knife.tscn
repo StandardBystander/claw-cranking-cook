@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://cd6s1uo331knh"]
+
+[ext_resource type="Texture2D" uid="uid://2m2yrl5rnwgj" path="res://items/implements/assets/knife_pngplay_347020.png" id="1_so73n"]
+[ext_resource type="PackedScene" uid="uid://88nqlqbko45g" path="res://items/grab_component.tscn" id="2_kekwe"]
+[ext_resource type="PackedScene" uid="uid://ch28f4f6mr4mn" path="res://recipe_zone.tscn" id="3_kekwe"]
+[ext_resource type="Script" uid="uid://cbqn3217gu25x" path="res://recipe.gd" id="4_1la8s"]
+[ext_resource type="PackedScene" uid="uid://bkarhu28pvgyk" path="res://items/ingredients/fruit/apple_slices.tscn" id="5_nyaa0"]
+[ext_resource type="PackedScene" uid="uid://dwvys4f3uoa2l" path="res://items/ingredients/fruit/orange_slices.tscn" id="6_nyaa0"]
+[ext_resource type="PackedScene" uid="uid://c1gcyeakp6ihg" path="res://items/ingredients/fruit/banana_slices.tscn" id="7_lbtv7"]
+[ext_resource type="PackedScene" uid="uid://2vyp5ot1286a" path="res://items/ingredients/fruit/strawberry_slices.tscn" id="8_jmjcd"]
+[ext_resource type="PackedScene" uid="uid://bado7par7b6ix" path="res://items/ingredients/fruit/kiwi_slices.tscn" id="9_at73f"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4r0qh"]
+size = Vector3(0.07, 0.25, 0.025)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sps4m"]
+size = Vector3(0.02, 0.08, 0.02)
+
+[sub_resource type="Resource" id="Resource_lm8pr"]
+script = ExtResource("4_1la8s")
+required = Dictionary[String, float]({
+"Apple": 1.0
+})
+result = ExtResource("5_nyaa0")
+metadata/_custom_type_script = "uid://cbqn3217gu25x"
+
+[sub_resource type="Resource" id="Resource_nclb1"]
+script = ExtResource("4_1la8s")
+required = Dictionary[String, float]({
+"Orange": 1.0
+})
+result = ExtResource("6_nyaa0")
+metadata/_custom_type_script = "uid://cbqn3217gu25x"
+
+[sub_resource type="Resource" id="Resource_jmjcd"]
+script = ExtResource("4_1la8s")
+required = Dictionary[String, float]({
+"Banana": 1.0
+})
+result = ExtResource("7_lbtv7")
+metadata/_custom_type_script = "uid://cbqn3217gu25x"
+
+[sub_resource type="Resource" id="Resource_at73f"]
+script = ExtResource("4_1la8s")
+required = Dictionary[String, float]({
+"Strawberry": 1.0
+})
+result = ExtResource("8_jmjcd")
+metadata/_custom_type_script = "uid://cbqn3217gu25x"
+
+[sub_resource type="Resource" id="Resource_iyfdi"]
+script = ExtResource("4_1la8s")
+required = Dictionary[String, float]({
+"Kiwi": 1.0
+})
+result = ExtResource("9_at73f")
+metadata/_custom_type_script = "uid://cbqn3217gu25x"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fi6yu"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[node name="Knife" type="RigidBody3D" unique_id=2130302493]
+collision_layer = 2
+collision_mask = 3
+mass = 0.1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=965067531]
+shape = SubResource("BoxShape3D_4r0qh")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=2144297205]
+transform = Transform3D(0.009499999, -0.016454482, 0, 0.016454482, 0.009499999, 0, 0, 0, 0.019, 0, 0, 0)
+texture = ExtResource("1_so73n")
+
+[node name="GrabComponent" parent="." unique_id=1363260739 instance=ExtResource("2_kekwe")]
+position_offset = Vector3(0.1, 0.1, 0)
+rotation_offset = Vector3(0, 0.34906584, 0)
+grab_threshold = 0.01
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GrabComponent" unique_id=2063088978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0077141076, -0.08827014, 0)
+shape = SubResource("BoxShape3D_sps4m")
+
+[node name="RecipeZone" parent="." unique_id=425115406 instance=ExtResource("3_kekwe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.061486654, 0.042115055, 0)
+recipes = Array[ExtResource("4_1la8s")]([SubResource("Resource_lm8pr"), SubResource("Resource_nclb1"), SubResource("Resource_jmjcd"), SubResource("Resource_at73f"), SubResource("Resource_iyfdi")])
+making_seconds = 1.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RecipeZone" unique_id=1768662475]
+shape = SubResource("BoxShape3D_fi6yu")

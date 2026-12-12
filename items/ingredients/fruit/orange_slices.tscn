@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dwvys4f3uoa2l"]
+
+[ext_resource type="Texture2D" uid="uid://c7cmr3ofk8m1x" path="res://items/ingredients/assets/orange_sliced_pngplay_89359_edited.png" id="1_nclb1"]
+[ext_resource type="PackedScene" uid="uid://88nqlqbko45g" path="res://items/grab_component.tscn" id="2_sfljs"]
+[ext_resource type="PackedScene" uid="uid://duoml5xwkadbh" path="res://items/ingredients/ingredient_component.tscn" id="3_1gseh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q0rds"]
+size = Vector3(0.09, 0.1, 0.09)
+
+[node name="OrangeSlices" type="RigidBody3D" unique_id=236192466]
+collision_layer = 2
+collision_mask = 3
+mass = 0.15
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1611230481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+shape = SubResource("BoxShape3D_q0rds")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1090252749]
+transform = Transform3D(0.007, 0, 0, 0, 0.007, 0, 0, 0, 0.007, 0, 0.05, 0)
+billboard = 2
+texture = ExtResource("1_nclb1")
+
+[node name="GrabComponent" parent="." unique_id=1363260739 instance=ExtResource("2_sfljs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+position_offset = Vector3(0.05, 0, 0)
+grab_threshold = 0.1
+
+[node name="IngredientComponent" parent="." unique_id=215984431 instance=ExtResource("3_1gseh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+type = "Orange Slice"
+amount = 10.0

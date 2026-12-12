@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bm3tswy4b740w"]
+
+[ext_resource type="Texture2D" uid="uid://dr28figudrg7r" path="res://items/ingredients/assets/banana_hiclipart_ifbpg_edited.png" id="1_t1kp2"]
+[ext_resource type="PackedScene" uid="uid://88nqlqbko45g" path="res://items/grab_component.tscn" id="2_4h4do"]
+[ext_resource type="PackedScene" uid="uid://duoml5xwkadbh" path="res://items/ingredients/ingredient_component.tscn" id="3_r0pc7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q0rds"]
+size = Vector3(0.06, 0.06, 0.06)
+
+[node name="Banana" type="RigidBody3D" unique_id=236192466]
+collision_layer = 2
+collision_mask = 3
+mass = 0.15
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1611230481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.030779235, 0)
+shape = SubResource("BoxShape3D_q0rds")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1078966351]
+transform = Transform3D(0.045, 0, 0, 0, 0.045, 0, 0, 0, 0.045, 0, 0.05215323, 0)
+flip_h = true
+billboard = 1
+texture = ExtResource("1_t1kp2")
+
+[node name="GrabComponent" parent="." unique_id=1363260739 instance=ExtResource("2_4h4do")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+position_offset = Vector3(0.05, 0, 0)
+grab_threshold = 0.1
+
+[node name="IngredientComponent" parent="." unique_id=215984431 instance=ExtResource("3_r0pc7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+type = "Banana"
+amount = 1.0

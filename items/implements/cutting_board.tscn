@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bgrs3pt82xgpa"]
+
+[ext_resource type="ArrayMesh" uid="uid://crxco6upaoqxh" path="res://items/implements/assets/cutting_board.glb" id="1_q0rds"]
+[ext_resource type="PackedScene" uid="uid://88nqlqbko45g" path="res://items/grab_component.tscn" id="2_kmu75"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_q0rds"]
+points = PackedVector3Array(-0.320047, -0.02, -0.272, -0.36006266, -0.02, -0.26475805, -0.320047, 0.02, -0.272, 0.35293654, -0.02, -0.272, -0.36006266, 0.02, -0.26475805, -0.38935006, -0.02, -0.24484262, 0.35293654, 0.02, -0.272, 0.3764291, -0.02, -0.26475805, -0.38935006, 0.02, -0.24484262, -0.4, -0.02, -0.21763197, 0.3764291, 0.02, -0.26475805, 0.393657, -0.02, -0.24484262, -0.4, 0.02, -0.21763197, -0.4, -0.02, 0.21757874, 0.393657, 0.02, -0.24484262, 0.4, -0.02, -0.21763197, -0.4, 0.02, 0.21757874, -0.38935006, -0.02, 0.24478936, 0.4, 0.02, -0.21763197, 0.4, -0.02, 0.21757874, -0.38935006, 0.02, 0.24478936, -0.36006266, -0.02, 0.26465154, 0.4, 0.02, 0.21757874, 0.393657, -0.02, 0.24478936, -0.36006266, 0.02, 0.26465154, -0.320047, -0.02, 0.272, 0.393657, 0.02, 0.24478936, 0.3764291, -0.02, 0.26465154, -0.320047, 0.02, 0.272, 0.35293654, -0.02, 0.272, 0.3764291, 0.02, 0.26465154, 0.35293654, 0.02, 0.272)
+
+[node name="CuttingBoard" type="RigidBody3D" unique_id=997161249]
+collision_layer = 2
+mass = 0.2
+freeze_mode = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=31920171]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_q0rds")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1001407596]
+transform = Transform3D(0.5, 0, 0, 0, 0.75, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = ExtResource("1_q0rds")
+
+[node name="GrabComponentZMinus" parent="." unique_id=1995474417 instance=ExtResource("2_kmu75")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
+position_offset = Vector3(0.1, 0, 0)
+rotation_offset = Vector3(0, -1.5707964, 0)
+grab_threshold = 0.8

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bado7par7b6ix"]
+
+[ext_resource type="Texture2D" uid="uid://dl0xsa3jwt2mn" path="res://items/ingredients/assets/kiwi_slice_hiclipart_icefu.png" id="1_h1mum"]
+[ext_resource type="PackedScene" uid="uid://88nqlqbko45g" path="res://items/grab_component.tscn" id="2_ekim0"]
+[ext_resource type="PackedScene" uid="uid://duoml5xwkadbh" path="res://items/ingredients/ingredient_component.tscn" id="3_ktfqo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q0rds"]
+size = Vector3(0.09, 0.1, 0.09)
+
+[node name="KiwiSlices" type="RigidBody3D" unique_id=236192466]
+collision_layer = 8
+collision_mask = 3
+mass = 0.15
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1611230481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.054925367, 0)
+shape = SubResource("BoxShape3D_q0rds")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1856714826]
+transform = Transform3D(0.005, 0, 0, 0, 0.005, 0, 0, 0, 0.005, 0, 0.034518983, 0)
+billboard = 2
+texture = ExtResource("1_h1mum")
+
+[node name="GrabComponent" parent="." unique_id=1363260739 instance=ExtResource("2_ekim0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+position_offset = Vector3(0.05, 0, 0)
+grab_threshold = 0.1
+
+[node name="IngredientComponent" parent="." unique_id=215984431 instance=ExtResource("3_ktfqo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+type = "Kiwi Slice"
+amount = 4.0

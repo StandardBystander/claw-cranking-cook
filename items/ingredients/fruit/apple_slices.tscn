@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://bkarhu28pvgyk"]
+
+[ext_resource type="Texture2D" uid="uid://c5rskmm6toncj" path="res://items/ingredients/assets/apple_slice_hiclipart_zkkrg.png" id="1_x7or7"]
+[ext_resource type="PackedScene" uid="uid://88nqlqbko45g" path="res://items/grab_component.tscn" id="2_y0wkt"]
+[ext_resource type="PackedScene" uid="uid://duoml5xwkadbh" path="res://items/ingredients/ingredient_component.tscn" id="3_x7or7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x7or7"]
+size = Vector3(0.04, 0.04, 0.04)
+
+[node name="AppleSlices" type="Node3D" unique_id=827738853]
+
+[node name="AppleSlice" type="RigidBody3D" parent="." unique_id=236192466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.014168093, 0.041637696, 0.036390614)
+collision_layer = 8
+collision_mask = 3
+mass = 0.024
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AppleSlice" unique_id=1611230481]
+shape = SubResource("BoxShape3D_x7or7")
+
+[node name="Sprite3D" type="Sprite3D" parent="AppleSlice" unique_id=1090252749]
+transform = Transform3D(0.003, 0, 0, 0, 0.003, 0, 0, 0, 0.003, 0, 0, 0)
+billboard = 2
+texture = ExtResource("1_x7or7")
+
+[node name="GrabComponent" parent="AppleSlice" unique_id=1363260739 instance=ExtResource("2_y0wkt")]
+position_offset = Vector3(0.05, 0, 0)
+grab_threshold = 0.1
+
+[node name="IngredientComponent" parent="AppleSlice" unique_id=215984431 instance=ExtResource("3_x7or7")]
+type = "Apple Slice"
+amount = 2.0
+
+[node name="AppleSlice2" type="RigidBody3D" parent="." unique_id=2046501344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.041695632, 0.04163771, -0.03308959)
+collision_layer = 8
+collision_mask = 3
+mass = 0.024
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AppleSlice2" unique_id=2046519544]
+shape = SubResource("BoxShape3D_x7or7")
+
+[node name="Sprite3D" type="Sprite3D" parent="AppleSlice2" unique_id=129702065]
+transform = Transform3D(0.003, 0, 0, 0, 0.003, 0, 0, 0, 0.003, 0, 0, 0)
+billboard = 2
+texture = ExtResource("1_x7or7")
+
+[node name="GrabComponent" parent="AppleSlice2" unique_id=1608369445 instance=ExtResource("2_y0wkt")]
+position_offset = Vector3(0.05, 0, 0)
+grab_threshold = 0.1
+
+[node name="IngredientComponent" parent="AppleSlice2" unique_id=1627352728 instance=ExtResource("3_x7or7")]
+type = "Apple Slice"
+amount = 2.0
+
+[node name="AppleSlice3" type="RigidBody3D" parent="." unique_id=703758102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05566904, 0.041637696, -0.041058473)
+collision_layer = 8
+collision_mask = 3
+mass = 0.024
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AppleSlice3" unique_id=1866034032]
+shape = SubResource("BoxShape3D_x7or7")
+
+[node name="Sprite3D" type="Sprite3D" parent="AppleSlice3" unique_id=849518862]
+transform = Transform3D(0.003, 0, 0, 0, 0.003, 0, 0, 0, 0.003, 0, 0, 0)
+billboard = 2
+texture = ExtResource("1_x7or7")
+
+[node name="GrabComponent" parent="AppleSlice3" unique_id=302830461 instance=ExtResource("2_y0wkt")]
+position_offset = Vector3(0.05, 0, 0)
+grab_threshold = 0.1
+
+[node name="IngredientComponent" parent="AppleSlice3" unique_id=1769456164 instance=ExtResource("3_x7or7")]
+type = "Apple Slice"
+amount = 2.0

@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://2vyp5ot1286a"]
+
+[ext_resource type="PackedScene" uid="uid://88nqlqbko45g" path="res://items/grab_component.tscn" id="2_ykp6k"]
+[ext_resource type="PackedScene" uid="uid://duoml5xwkadbh" path="res://items/ingredients/ingredient_component.tscn" id="3_2u3io"]
+[ext_resource type="Texture2D" uid="uid://bx5sk160i2qql" path="res://items/ingredients/assets/strawberry_slice_hiclipart_iyjbr.png" id="4_ykp6k"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2u3io"]
+margin = 0.01
+size = Vector3(0.05, 0.05, 0.05)
+
+[node name="StrawberrySlices" type="Node3D" unique_id=680745098]
+
+[node name="StrawberrySlice" type="RigidBody3D" parent="." unique_id=439978069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0020637512, -0.005859375)
+collision_layer = 8
+collision_mask = 3
+mass = 0.05
+continuous_cd = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StrawberrySlice" unique_id=1977040579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027249718, 0)
+shape = SubResource("BoxShape3D_2u3io")
+
+[node name="Sprite3D" type="Sprite3D" parent="StrawberrySlice" unique_id=775128621]
+transform = Transform3D(0.013, 0, 0, 0, 0.013, 0, 0, 0, 0.013, 0, 0.027564127, 0)
+billboard = 2
+texture = ExtResource("4_ykp6k")
+
+[node name="GrabComponent" parent="StrawberrySlice" unique_id=1363260739 instance=ExtResource("2_ykp6k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+position_offset = Vector3(0.05, 0, 0)
+grab_threshold = 0.05
+
+[node name="IngredientComponent" parent="StrawberrySlice" unique_id=215984431 instance=ExtResource("3_2u3io")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+type = "Strawberry Slice"
+amount = 1.0
+
+[node name="StrawberrySlice2" type="RigidBody3D" parent="." unique_id=1915385314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0020637512, 0.002248764)
+collision_layer = 2
+collision_mask = 3
+mass = 0.05
+continuous_cd = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StrawberrySlice2" unique_id=1578666725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027249718, 0)
+shape = SubResource("BoxShape3D_2u3io")
+
+[node name="Sprite3D" type="Sprite3D" parent="StrawberrySlice2" unique_id=1600310092]
+transform = Transform3D(0.013, 0, 0, 0, 0.013, 0, 0, 0, 0.013, 0, 0.027564127, 0)
+billboard = 2
+texture = ExtResource("4_ykp6k")
+
+[node name="GrabComponent" parent="StrawberrySlice2" unique_id=1600873771 instance=ExtResource("2_ykp6k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+position_offset = Vector3(0.05, 0, 0)
+grab_threshold = 0.05
+
+[node name="IngredientComponent" parent="StrawberrySlice2" unique_id=1686598618 instance=ExtResource("3_2u3io")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+type = "Strawberry Slice"
+amount = 1.0

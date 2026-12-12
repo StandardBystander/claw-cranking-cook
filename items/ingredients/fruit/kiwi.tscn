@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bhlkl5avsyijh"]
+
+[ext_resource type="Texture2D" uid="uid://cxd4mfjod00ow" path="res://items/ingredients/assets/kiwi_vhvrs_hbwmTb_edited.png" id="1_so8by"]
+[ext_resource type="PackedScene" uid="uid://88nqlqbko45g" path="res://items/grab_component.tscn" id="2_6wy0y"]
+[ext_resource type="PackedScene" uid="uid://duoml5xwkadbh" path="res://items/ingredients/ingredient_component.tscn" id="3_k34e2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q0rds"]
+size = Vector3(0.09, 0.1, 0.09)
+
+[node name="Apple" type="RigidBody3D" unique_id=236192466]
+collision_layer = 2
+collision_mask = 3
+mass = 0.15
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1611230481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+shape = SubResource("BoxShape3D_q0rds")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1856714826]
+transform = Transform3D(0.012, 0, 0, 0, 0.012, 0, 0, 0, 0.012, 0, 0.035658088, 0)
+billboard = 2
+texture = ExtResource("1_so8by")
+
+[node name="GrabComponent" parent="." unique_id=1363260739 instance=ExtResource("2_6wy0y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+position_offset = Vector3(0.05, 0, 0)
+grab_threshold = 0.1
+
+[node name="IngredientComponent" parent="." unique_id=215984431 instance=ExtResource("3_k34e2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+type = "Kiwi"
+amount = 1.0

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bwe10yb33y7oi"]
+
+[ext_resource type="Texture2D" uid="uid://bqbrechuobbpo" path="res://items/ingredients/assets/fruit_salad_hiclipart_mtpyn.png" id="1_1sytt"]
+[ext_resource type="Script" uid="uid://bhamr7r8yp4wh" path="res://items/ingredients/fruit_salad.gd" id="2_jsopx"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4r0qh"]
+radius = 0.2
+
+[node name="FruitSalad" type="Area3D" unique_id=1093064504]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("2_jsopx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1706426746]
+shape = SubResource("SphereShape3D_4r0qh")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=374293002]
+transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, -0.05, 0, 0.05, -2.1855695e-09, 0, 0.05, 0)
+texture = ExtResource("1_1sytt")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

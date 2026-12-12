@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://c1gcyeakp6ihg"]
+
+[ext_resource type="Texture2D" uid="uid://dn378k5h1akhd" path="res://items/ingredients/assets/banana_slices_pngkey_edited.png" id="1_5jbwv"]
+[ext_resource type="PackedScene" uid="uid://88nqlqbko45g" path="res://items/grab_component.tscn" id="2_2ucg3"]
+[ext_resource type="PackedScene" uid="uid://duoml5xwkadbh" path="res://items/ingredients/ingredient_component.tscn" id="3_ghbo2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q0rds"]
+size = Vector3(0.09, 0.05, 0.09)
+
+[node name="BananaSlices" type="Node3D" unique_id=1750223615]
+
+[node name="BananaSlices" type="RigidBody3D" parent="." unique_id=38029567]
+collision_layer = 8
+collision_mask = 3
+mass = 0.15
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BananaSlices" unique_id=1252440092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+shape = SubResource("BoxShape3D_q0rds")
+
+[node name="Sprite3D" type="Sprite3D" parent="BananaSlices" unique_id=1492146249]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0.03239578, 0)
+billboard = 1
+texture = ExtResource("1_5jbwv")
+
+[node name="GrabComponent" parent="BananaSlices" unique_id=1363260739 instance=ExtResource("2_2ucg3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+position_offset = Vector3(0.05, 0, 0)
+grab_threshold = 0.1
+
+[node name="IngredientComponent" parent="BananaSlices" unique_id=215984431 instance=ExtResource("3_ghbo2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+type = "Banana Slice"
+amount = 5.0
+
+[node name="BananaSlices2" type="RigidBody3D" parent="." unique_id=1816879011]
+collision_layer = 8
+collision_mask = 3
+mass = 0.15
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BananaSlices2" unique_id=543508823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+shape = SubResource("BoxShape3D_q0rds")
+
+[node name="Sprite3D" type="Sprite3D" parent="BananaSlices2" unique_id=1426019651]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0.03239578, 0)
+billboard = 1
+texture = ExtResource("1_5jbwv")
+
+[node name="GrabComponent" parent="BananaSlices2" unique_id=481578215 instance=ExtResource("2_2ucg3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+position_offset = Vector3(0.05, 0, 0)
+grab_threshold = 0.1
+
+[node name="IngredientComponent" parent="BananaSlices2" unique_id=1772353401 instance=ExtResource("3_ghbo2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+type = "Banana Slice"
+amount = 5.0
