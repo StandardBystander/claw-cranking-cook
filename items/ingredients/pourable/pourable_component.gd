@@ -1,5 +1,5 @@
 @icon("res://addons/at-icons/node3d/potion.svg")
-class_name FluidContainerComponent
+class_name PourableComponent
 extends Node3D
 
 
@@ -33,7 +33,7 @@ func _ready() -> void:
 		if sibling is IngredientComponent:
 			ingredient = sibling
 			# Ensure you can't just yeet a whole bottle/bag into a recipe
-			ingredient.monitorable = false
+			ingredient.set_deferred("monitorable", false)
 			return
 	
 	print(
@@ -44,7 +44,6 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	
 	global_rotation = Vector3.ZERO
 	_update_spill_point()
 	
@@ -69,7 +68,7 @@ func _physics_process(delta: float) -> void:
 		
 		var transparency: float = min(spill_rate - pour_data.surface_tension, 1.0)
 		spill.material.albedo_color.a = transparency * pour_data.color.a
-		spill.radius = spill_rate / volume * 0.05 * fullness
+		spill.radius = min(spill_rate / volume * 0.05 * fullness, 0.01)
 		
 		var amount = spill_rate * delta
 		_pour(amount)
@@ -93,6 +92,7 @@ func _pour(amount: float):
 	amount = min(ingredient.amount, amount)
 	ingredient.amount -= amount
 	
+	spill_vector.force_raycast_update()
 	var surface: Object = spill_vector.get_collider()
 	
 	if surface == null:
@@ -118,5 +118,5 @@ func _pour(amount: float):
 		pourable.ready.connect(
 			func(): 
 				pourable.ingredient.type = ingredient.type
-				pourable.ingredient.amount = amount
+				pourable.milliliters = amount
 		)

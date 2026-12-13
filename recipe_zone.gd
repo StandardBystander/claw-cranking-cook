@@ -18,7 +18,8 @@ func make(recipe: Recipe) -> void:
 	ingredient_nodes.assign(get_overlapping_areas())
 	
 	for node in ingredient_nodes:
-		node.grab_component.can_grab = true
+		if node.grab_component != null:
+			node.grab_component.can_grab = true
 	
 	# Assume all ingredient nodes of a type are of the same amount and the
 	# recipe calls for a multiple of that amount (scope constraints, hooray!)
