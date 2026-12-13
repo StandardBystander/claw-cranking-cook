@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://drf7qwwj4hopm"]
+
+[ext_resource type="Script" uid="uid://bkxqv2iry07ee" path="res://static/gas_fire.gd" id="1_45y1u"]
+[ext_resource type="Texture2D" uid="uid://joyjb1rofip" path="res://static/assets/stove_fire_hiclipart_ixmaq_edited.png" id="1_ku50c"]
+[ext_resource type="PackedScene" uid="uid://ch28f4f6mr4mn" path="res://recipe_zone.tscn" id="3_bhvba"]
+[ext_resource type="Script" uid="uid://cbqn3217gu25x" path="res://recipe.gd" id="4_n7wlt"]
+[ext_resource type="PackedScene" uid="uid://bg6cspeemx73f" path="res://items/ingredients/egg_half_fried.tscn" id="5_62yqg"]
+[ext_resource type="PackedScene" uid="uid://dcbwoptx4axut" path="res://items/ingredients/egg_fried.tscn" id="6_62yqg"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bhvba"]
+radius = 0.3
+
+[sub_resource type="Resource" id="Resource_1dyq8"]
+script = ExtResource("4_n7wlt")
+required = Dictionary[String, float]({
+"Egg": 40.0
+})
+result = ExtResource("5_62yqg")
+metadata/_custom_type_script = "uid://cbqn3217gu25x"
+
+[sub_resource type="Resource" id="Resource_oxamr"]
+script = ExtResource("4_n7wlt")
+required = Dictionary[String, float]({
+"Half Fried Egg": 50.0
+})
+result = ExtResource("6_62yqg")
+metadata/_custom_type_script = "uid://cbqn3217gu25x"
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_1b5aa"]
+height = 0.3
+radius = 0.25
+
+[node name="GasFire" type="Area3D" unique_id=789482220]
+collision_layer = 0
+collision_mask = 10
+monitorable = false
+script = ExtResource("1_45y1u")
+enabled = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=80148]
+shape = SubResource("SphereShape3D_bhvba")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1475534240]
+transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, 0, 0, 0)
+billboard = 2
+texture = ExtResource("1_ku50c")
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=437436363]
+collision_mask = 2
+hit_from_inside = true
+
+[node name="RecipeZone" parent="." unique_id=749811164 instance=ExtResource("3_bhvba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+recipes = Array[ExtResource("4_n7wlt")]([SubResource("Resource_1dyq8"), SubResource("Resource_oxamr")])
+making_seconds = 10.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RecipeZone" unique_id=800505590]
+shape = SubResource("CylinderShape3D_1b5aa")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

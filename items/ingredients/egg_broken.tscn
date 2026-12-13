@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://cvkbqy55hcxi8"]
+
+[ext_resource type="ArrayMesh" uid="uid://bvjclrvnrjsmi" path="res://items/ingredients/assets/egg_top.glb" id="1_ts5ab"]
+[ext_resource type="PackedScene" uid="uid://88nqlqbko45g" path="res://items/grab_component.tscn" id="2_qicos"]
+[ext_resource type="ArrayMesh" uid="uid://c4tgoaop4ak21" path="res://items/ingredients/assets/egg_bottom.glb" id="4_1dyq8"]
+[ext_resource type="PackedScene" uid="uid://duoml5xwkadbh" path="res://items/ingredients/ingredient_component.tscn" id="5_hf1b5"]
+[ext_resource type="PackedScene" uid="uid://bsxywl5bpqnbe" path="res://items/ingredients/pourable/pourable_component.tscn" id="6_rhkb7"]
+[ext_resource type="Script" uid="uid://cvgyp4hqo0kfc" path="res://items/ingredients/pourable/pour_data.gd" id="7_1dyq8"]
+[ext_resource type="Texture2D" uid="uid://exidhfp1twlq" path="res://items/ingredients/assets/egg_0_pngimg_61123_edited.png" id="8_hf1b5"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ts5ab"]
+points = PackedVector3Array(-4.6547502e-06, -0.009728892, 0.025000002, -0.023776447, -0.009728892, 0.0077231787, 0.023776447, -0.009728892, -0.0077280737, 0.023776447, -0.0015848037, 0.0077231787, 0.014690382, 0.0031871237, 0.020223182, 0.0069076456, 0.012628198, 0.021265663, -0.0065725017, 0.016553413, 0.020223182, -0.014695036, 0.008477844, 0.020223182, -0.018093001, 0.012628198, 0.0131411515, -0.021267539, 0.016553413, -4.8950315e-06, -0.023776447, 0.0032360666, -0.0077280737, -0.014695036, -0.0039487425, -0.020228075, -4.6547502e-06, -0.009728892, -0.025000002, 0.014690382, 0.006138377, -0.020228075, 0.017203944, 0.016553413, -0.012504895, 0.02235675, 0.012628198, -4.8950315e-06, 0.017203944, 0.016553413, 0.012495108, 0.0040589403, 0.032802433, 0.012495108, -0.010636097, 0.032802433, 0.0077231787, -0.010636097, 0.032802433, -0.0077280737, -0.018093001, 0.012628198, -0.013146047, -0.0065725017, 0.016553413, -0.020228075, 0.0069076456, 0.012628198, -0.021270558, 0.0040589403, 0.032802433, -0.012504895, 0.013140352, 0.032802433, -4.8950315e-06, -4.6547502e-06, 0.04027111, -4.8950315e-06)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1dyq8"]
+points = PackedVector3Array(0.023776447, -0.0015883278, 0.0077231787, 0.021262886, -0.015146906, -4.8950315e-06, 0.023776447, -0.009732002, -0.0077280737, 0.02235675, 0.012631124, -4.8950315e-06, 0.017203944, 0.016553732, 0.012495108, 0.014690382, 0.0031870194, 0.020223182, 0.018088346, -0.013181338, 0.0131411515, 0.010631444, -0.02326926, 0.0077231787, 0.010631444, -0.02326926, -0.0077280737, 0.018088346, -0.013181338, -0.013146047, 0.014690382, 0.006141765, -0.020228075, 0.017203944, 0.016553732, -0.012504895, -0.0065725017, 0.016557993, 0.020223182, 0.0069076456, 0.012631124, 0.021265663, -4.6547502e-06, -0.009732002, 0.025000002, 0.006567849, -0.015146906, 0.020223182, -0.004063593, -0.02326926, 0.012495108, -4.6547502e-06, -0.027, -4.8950315e-06, -0.004063593, -0.02326926, -0.012504895, 0.006567849, -0.015146906, -0.020228075, -4.6547502e-06, -0.009732002, -0.025000002, 0.0069076456, 0.012631124, -0.021270558, -0.0065725017, 0.016557993, -0.020228075, -0.018093001, 0.012631124, 0.0131411515, -0.014695036, 0.008478275, 0.020223182, -0.021267539, 0.016553732, -4.8950315e-06, -0.0069122985, -0.013181338, 0.021265663, -0.017208599, -0.015146906, 0.012495108, -0.013145005, -0.02326926, -4.8950315e-06, -0.017208599, -0.015146906, -0.012504895, -0.0069122985, -0.013181338, -0.021270558, -0.014695036, -0.003946157, -0.020228075, -0.018093001, 0.012631124, -0.013146047, -0.023776447, -0.009732002, 0.0077231787, -0.023776447, 0.0032381844, -0.0077280737, -0.022366058, -0.013181338, -4.8950315e-06)
+
+[sub_resource type="Resource" id="Resource_2au1u"]
+script = ExtResource("7_1dyq8")
+scale_multiplier = 1.5
+color = Color(1, 1, 1, 0.8)
+top_texture = ExtResource("8_hf1b5")
+texture_scale = 0.002
+texture_offset = Vector2(0.001, 0.001)
+metadata/_custom_type_script = "uid://cvgyp4hqo0kfc"
+
+[node name="EggBroken" type="Node3D" unique_id=1256021385]
+
+[node name="EggTop" type="RigidBody3D" parent="." unique_id=1262662663]
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="EggTop" unique_id=1515485061]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+mesh = ExtResource("1_ts5ab")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EggTop" unique_id=786881673]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_ts5ab")
+
+[node name="GrabComponent" parent="EggTop" unique_id=1363260739 instance=ExtResource("2_qicos")]
+grab_threshold = 0.1
+
+[node name="EggBottom" type="RigidBody3D" parent="." unique_id=39450968]
+collision_layer = 2
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EggBottom" unique_id=158823344]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_1dyq8")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="EggBottom" unique_id=1241273682]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+mesh = ExtResource("4_1dyq8")
+
+[node name="GrabComponent" parent="EggBottom" unique_id=1617867032 instance=ExtResource("2_qicos")]
+grab_threshold = 0.1
+
+[node name="Node3D" type="Node3D" parent="." unique_id=293100664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+
+[node name="PourableComponent" parent="Node3D" unique_id=1782329196 instance=ExtResource("6_rhkb7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0)
+volume = 50.0
+radius = 0.01
+pour_data = SubResource("Resource_2au1u")
+
+[node name="IngredientComponent" parent="Node3D" unique_id=215984431 instance=ExtResource("5_hf1b5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+type = "Egg"
+amount = 50.0

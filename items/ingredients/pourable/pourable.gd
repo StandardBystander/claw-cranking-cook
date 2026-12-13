@@ -25,6 +25,14 @@ func _ready() -> void:
 	milliliters = ingredient.amount
 	$CSGCylinder3D.material.albedo_color = pour_data.color
 
+	$Sprite3D.scale = Vector3(
+		pour_data.texture_scale, 
+		pour_data.texture_scale, 
+		pour_data.texture_scale
+	)
+	$Sprite3D.offset = pour_data.texture_offset
+	$Sprite3D.set_deferred("texture", pour_data.top_texture)
+
 
 func _on_body_entered(body: Node) -> void:
 	if body is not Pourable:

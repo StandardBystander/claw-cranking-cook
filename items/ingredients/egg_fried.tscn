@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dcbwoptx4axut"]
+
+[ext_resource type="PackedScene" uid="uid://dnb8oyegrgc7c" path="res://items/ingredients/pourable/pourable.tscn" id="1_8esdy"]
+[ext_resource type="Script" uid="uid://cvgyp4hqo0kfc" path="res://items/ingredients/pourable/pour_data.gd" id="2_0e123"]
+[ext_resource type="Texture2D" uid="uid://c31xr34cpblo1" path="res://items/ingredients/assets/egg_2_nicepng_186442.png" id="3_0e123"]
+[ext_resource type="Texture2D" uid="uid://ck6eflqk82x7e" path="res://items/ingredients/assets/egg_1_pngimg_61123_edited.png" id="3_kqcww"]
+
+[sub_resource type="Resource" id="Resource_3exk1"]
+script = ExtResource("2_0e123")
+scale_multiplier = 1.5
+color = Color(0.96, 0.96, 0.96, 0)
+top_texture = ExtResource("3_0e123")
+texture_scale = 0.002
+texture_offset = Vector2(0.001, 0.001)
+metadata/_custom_type_script = "uid://cvgyp4hqo0kfc"
+
+[node name="EggHalfFried" unique_id=1482904923 instance=ExtResource("1_8esdy")]
+transform = Transform3D(10.606602, 0, 0, 0, 1, 0, 0, 0, 10.606602, 0, 0, 0)
+pour_data = SubResource("Resource_3exk1")
+milliliters = 1.0
+
+[node name="Sprite3D" parent="." index="2" unique_id=1026444738]
+transform = Transform3D(0.002, 0, 0, 0, -8.742278e-11, 0.002, 0, -0.002, -8.742278e-11, 0, 0.003, 0)
+offset = Vector2(0.001, 0.001)
+texture = ExtResource("3_kqcww")
+
+[node name="IngredientComponent" parent="." index="3" unique_id=215984431]
+type = "Fried Egg"
+amount = 1.0

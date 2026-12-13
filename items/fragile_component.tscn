@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bnw44e6v0bg80"]
+
+[ext_resource type="Script" uid="uid://bt46frtexhj4a" path="res://items/fragile_component.gd" id="1_ixv10"]
+
+[node name="FragileComponent" type="Node" unique_id=1099560062]
+script = ExtResource("1_ixv10")
