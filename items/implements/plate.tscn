@@ -19,5 +19,6 @@ shape = SubResource("CylinderShape3D_yreti")
 mesh = ExtResource("1_7eyhk")
 
 [node name="GrabComponent" parent="." unique_id=1363260739 instance=ExtResource("2_7eyhk")]
+use_offset = false
 position_offset = Vector3(0.1, 0, 0)
 grab_threshold = 0.8

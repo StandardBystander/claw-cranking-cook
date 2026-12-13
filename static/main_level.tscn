@@ -13,11 +13,30 @@
 [ext_resource type="PackedScene" uid="uid://bjynlchirmkt1" path="res://items/ingredients/fruit/orange.tscn" id="6_3vw2o"]
 [ext_resource type="PackedScene" uid="uid://bgu0njftnuqxd" path="res://items/ingredients/fruit/apple.tscn" id="7_32d1q"]
 [ext_resource type="PackedScene" uid="uid://bgrs3pt82xgpa" path="res://items/implements/cutting_board.tscn" id="8_3c22n"]
+[ext_resource type="PackedScene" uid="uid://chgnt3wyyff67" path="res://items/implements/whisk.tscn" id="9_rmfv0"]
 [ext_resource type="PackedScene" uid="uid://bnl7p7w5bgwqy" path="res://items/ingredients/fruit/blueberries.tscn" id="11_n34wv"]
 [ext_resource type="PackedScene" uid="uid://c255rxlnqxujn" path="res://items/ingredients/fruit/strawberry.tscn" id="12_n34wv"]
 [ext_resource type="PackedScene" uid="uid://be84qbuvikkqp" path="res://items/ingredients/pourable/honey_pot.tscn" id="13_o5r75"]
+[ext_resource type="PackedScene" uid="uid://bhlkl5avsyijh" path="res://items/ingredients/fruit/kiwi.tscn" id="15_me0bt"]
+[ext_resource type="PackedScene" uid="uid://cncbulid30gac" path="res://items/ingredients/pourable/flour_bag.tscn" id="17_j7tmu"]
+[ext_resource type="PackedScene" uid="uid://cq1g54irt1387" path="res://items/ingredients/butter_stick.tscn" id="19_7m6c0"]
+[ext_resource type="PackedScene" uid="uid://dggq75vv3rw6j" path="res://items/ingredients/pourable/milk_carton.tscn" id="21_h8n6h"]
+[ext_resource type="PackedScene" uid="uid://bw2c4cg3dwy3p" path="res://items/ingredients/pourable/baking_soda.tscn" id="22_ldkwu"]
+[ext_resource type="PackedScene" uid="uid://d3xq1fe7sbqtp" path="res://items/ingredients/pourable/sugar_bag.tscn" id="23_qf8sd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4r0qh"]
+size = Vector3(0.6, 0.9, 3)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_4r0qh"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4r0qh"]
+size = Vector2(3, 3)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_fi6yu"]
+plane = Plane(-1, 0, 0, 0)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_sps4m"]
+size = Vector2(2.5, 3)
 
 [node name="MainLevel" type="Node3D" unique_id=33983576]
 
@@ -26,13 +45,69 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.3
 
 [node name="Kitchen" parent="." unique_id=227760590 instance=ExtResource("2_bffv1")]
 
+[node name="Counters" type="StaticBody3D" parent="." unique_id=1270425252]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Counters" unique_id=1908195245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.45, 0)
+shape = SubResource("BoxShape3D_4r0qh")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Counters" unique_id=491695240]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.45, -1.2)
+shape = SubResource("BoxShape3D_4r0qh")
+
 [node name="Floor" type="StaticBody3D" parent="." unique_id=945293498]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1055887908]
 shape = SubResource("WorldBoundaryShape3D_4r0qh")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Floor" unique_id=142755195]
-size = Vector3(1000, 0, 1000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=152948541]
+mesh = SubResource("PlaneMesh_4r0qh")
+
+[node name="Ceiling" type="StaticBody3D" parent="." unique_id=1738193788]
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 2.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ceiling" unique_id=1931557403]
+shape = SubResource("WorldBoundaryShape3D_4r0qh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ceiling" unique_id=445618231]
+mesh = SubResource("PlaneMesh_4r0qh")
+
+[node name="Walls" type="Node3D" parent="." unique_id=662828311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Walls" unique_id=1289582402]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/StaticBody3D" unique_id=823041758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0)
+shape = SubResource("WorldBoundaryShape3D_fi6yu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/StaticBody3D" unique_id=1727349187]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 1.5, 0, 0)
+mesh = SubResource("PlaneMesh_sps4m")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Walls/StaticBody3D" unique_id=350691249]
+transform = Transform3D(-4.3711392e-08, 0, -1.0000001, 0, 1, 0, 1.0000001, 0, -4.3711392e-08, 0, 0, 1.5)
+shape = SubResource("WorldBoundaryShape3D_fi6yu")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Walls/StaticBody3D" unique_id=708463618]
+transform = Transform3D(3.0406801e-15, 4.3711392e-08, -1.0000001, 1, -4.3711392e-08, 1.1299949e-15, -4.371139e-08, -1.0000001, -4.3711392e-08, 0, 0, 1.5)
+mesh = SubResource("PlaneMesh_sps4m")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Walls/StaticBody3D" unique_id=455204087]
+transform = Transform3D(-1.0000001, 0, 8.742279e-08, 0, 1, 0, -8.742279e-08, 0, -1.0000001, -1.5, 0, 0)
+shape = SubResource("WorldBoundaryShape3D_fi6yu")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Walls/StaticBody3D" unique_id=1533493440]
+transform = Transform3D(4.3711392e-08, 1.0000001, 8.742279e-08, 1, -4.3711395e-08, 1.1299948e-15, 4.951366e-15, 8.742279e-08, -1.0000001, -1.5, 0, 0)
+mesh = SubResource("PlaneMesh_sps4m")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Walls/StaticBody3D" unique_id=2143135283]
+transform = Transform3D(1.3113419e-07, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 1.3113419e-07, 0, 0, -1.5)
+shape = SubResource("WorldBoundaryShape3D_fi6yu")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Walls/StaticBody3D" unique_id=1415051025]
+transform = Transform3D(-6.862052e-15, -1.3113419e-07, 1.0000001, 1, -4.37114e-08, 1.1299945e-15, 4.3711395e-08, 1.0000001, 1.3113419e-07, 0, 0, -1.5)
+mesh = SubResource("PlaneMesh_sps4m")
 
 [node name="Stovetop" parent="." unique_id=848425215 instance=ExtResource("3_g4asv")]
 transform = Transform3D(-0.5, 0, 7.54979e-08, 0, 0.5, 0, -7.54979e-08, 0, -0.5, -1.1797712, 0.93, -0.3)
@@ -43,11 +118,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.099999666, 0.119999886, -0.
 [node name="GasFire2" parent="Stovetop" unique_id=1660492610 instance=ExtResource("4_n6obr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.12, 0.4)
 
-[node name="Egg" parent="." unique_id=1262662663 instance=ExtResource("5_vo1mv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1944897, 1.6395988, -0.10257405)
-
 [node name="Pan" parent="." unique_id=1788791789 instance=ExtResource("5_n6obr")]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -1.203527, 1.0465102, -0.1207082)
+
+[node name="Pan2" parent="." unique_id=948149826 instance=ExtResource("5_n6obr")]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -1.203527, 1.0465102, -0.48485643)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1311042182]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
@@ -78,44 +153,114 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18821096, 0)
 [node name="Plate8" parent="PlateStack" unique_id=1485909181 instance=ExtResource("3_bffv1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18821096, 0)
 
-[node name="Plate9" parent="PlateStack" unique_id=371974012 instance=ExtResource("3_bffv1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1119995, -0.44536448, 0)
+[node name="Bowls" type="Node3D" parent="." unique_id=363172451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2631195, 1.6149492, 0.59180236)
 
-[node name="Bowl" parent="." unique_id=539357685 instance=ExtResource("4_elde1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.447631, 1.1695848, 1.2143669)
+[node name="Bowl" parent="Bowls" unique_id=539357685 instance=ExtResource("4_elde1")]
 
-[node name="Banana" parent="." unique_id=236192466 instance=ExtResource("5_ksfnw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.447631, 1.1695848, 1.2143669)
+[node name="Bowl2" parent="Bowls" unique_id=1796236565 instance=ExtResource("4_elde1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.073884964, 0)
+
+[node name="Bowl3" parent="Bowls" unique_id=2048111041 instance=ExtResource("4_elde1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17491865, 0)
 
 [node name="Knife" parent="." unique_id=2130302493 instance=ExtResource("5_i7da6")]
-transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 1.9106855e-15, -1, 1, -4.371139e-08, -4.371139e-08, -1.1172018, 1.3634512, 0.6332403)
+transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 1.9106855e-15, -1, 1, -4.371139e-08, -4.371139e-08, -1.1172018, 1.0322907, 0.72510463)
 
-[node name="Orange" parent="." unique_id=2126376307 instance=ExtResource("6_3vw2o")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1280429, 0.9776664, 0.9230584)
-
-[node name="Apple" parent="." unique_id=1396964312 instance=ExtResource("7_32d1q")]
-transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 1.9106855e-15, -1, 1, -4.371139e-08, -4.371139e-08, -1.0445406, 1.0390645, 0.8072151)
+[node name="Whisk" parent="." unique_id=494470123 instance=ExtResource("9_rmfv0")]
+transform = Transform3D(4.371139e-08, 8.742278e-08, 1, -1, 4.371139e-08, 4.371138e-08, -4.3711385e-08, -1, 8.742278e-08, -2.0826588, 0.5507731, -0.50669557)
 
 [node name="CuttingBoard" parent="." unique_id=997161249 instance=ExtResource("8_3c22n")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.147161, 0.9956579, 0.37169167)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.147161, 0.9956579, 0.7921517)
 
-[node name="Blueberries" parent="." unique_id=1781436951 instance=ExtResource("11_n34wv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1996735, 0.9487833, 1.0561705)
+[node name="Egg" parent="." unique_id=1262662663 instance=ExtResource("5_vo1mv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12567568, 0.97343254, -1.3234395)
 
-[node name="Strawberry" parent="." unique_id=174599953 instance=ExtResource("12_n34wv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1619954, 1.3976048, 0.37153637)
+[node name="Egg2" parent="." unique_id=236112897 instance=ExtResource("5_vo1mv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12567568, 0.97343254, -1.2162127)
 
-[node name="Strawberry3" parent="." unique_id=1801049013 instance=ExtResource("12_n34wv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1619954, 1.3976048, 0.23888186)
+[node name="Egg3" parent="." unique_id=96257072 instance=ExtResource("5_vo1mv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12567568, 0.97343254, -1.0825578)
 
-[node name="Strawberry5" parent="." unique_id=693418038 instance=ExtResource("12_n34wv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3332089, 1.3976048, 0.37153637)
+[node name="Egg4" parent="." unique_id=515089534 instance=ExtResource("5_vo1mv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0063437223, 0.97343254, -1.0825578)
 
-[node name="Strawberry6" parent="." unique_id=1109325895 instance=ExtResource("12_n34wv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1505125, 1.3976048, 0.27962267)
+[node name="Egg5" parent="." unique_id=1917404959 instance=ExtResource("5_vo1mv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0063437223, 0.97343254, -1.1793566)
 
-[node name="Strawberry7" parent="." unique_id=216587547 instance=ExtResource("12_n34wv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3332089, 1.3976048, 0.23888186)
+[node name="Egg6" parent="." unique_id=2096700120 instance=ExtResource("5_vo1mv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0063437223, 0.97343254, -1.2949212)
+
+[node name="Fruits" type="Node3D" parent="." unique_id=1182581513]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.42607963, 1.6029354, -1.1756153)
+
+[node name="Apple" parent="Fruits" unique_id=236192466 instance=ExtResource("7_32d1q")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.15399027, -0.68250585, -0.23696977)
+
+[node name="Apple2" parent="Fruits" unique_id=9527826 instance=ExtResource("7_32d1q")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.024258614, -0.68250585, -0.23696977)
+
+[node name="Apple3" parent="Fruits" unique_id=803128777 instance=ExtResource("7_32d1q")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.10156822, -0.68250585, -0.23696978)
+
+[node name="Orange" parent="Fruits" unique_id=540698725 instance=ExtResource("6_3vw2o")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.17626667, -0.6817473, -0.03714177)
+
+[node name="Orange2" parent="Fruits" unique_id=813310451 instance=ExtResource("6_3vw2o")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.036066175, -0.6817473, -0.03714177)
+
+[node name="Banana" parent="Fruits" unique_id=1365935523 instance=ExtResource("5_ksfnw")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.19309735, -0.7027093, 0.21898252)
+
+[node name="Banana2" parent="Fruits" unique_id=496707373 instance=ExtResource("5_ksfnw")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.10062194, -0.7027093, 0.21898252)
+
+[node name="Apple4" parent="Fruits" unique_id=1843736494 instance=ExtResource("15_me0bt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.10062194, -0.7027093, 0.49516582)
+
+[node name="Apple5" parent="Fruits" unique_id=302190839 instance=ExtResource("15_me0bt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.19199443, -0.7027093, 0.49516582)
+
+[node name="Blueberries" parent="Fruits" unique_id=42865899 instance=ExtResource("11_n34wv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.026490927, -0.7027093, 0.49516582)
+
+[node name="Blueberries2" parent="Fruits" unique_id=1608584817 instance=ExtResource("11_n34wv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.026490927, -0.7027093, 0.40130872)
+
+[node name="Strawberry" parent="Fruits" unique_id=1233402048 instance=ExtResource("12_n34wv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.026490927, -0.7027093, 0.3072245)
+
+[node name="Strawberry2" parent="Fruits" unique_id=1953946466 instance=ExtResource("12_n34wv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.026490927, -0.7027093, 0.23420501)
+
+[node name="Strawberry5" parent="Fruits" unique_id=499969675 instance=ExtResource("12_n34wv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.045209885, -0.7027093, 0.3072245)
+
+[node name="Strawberry6" parent="Fruits" unique_id=1862899479 instance=ExtResource("12_n34wv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.045209885, -0.7027093, 0.23420501)
+
+[node name="Strawberry3" parent="Fruits" unique_id=991393768 instance=ExtResource("12_n34wv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.026490927, -0.7027093, 0.16440701)
+
+[node name="Strawberry4" parent="Fruits" unique_id=229657322 instance=ExtResource("12_n34wv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.026490927, -0.7027093, 0.10043788)
 
 [node name="HoneyPot" parent="." unique_id=723474456 instance=ExtResource("13_o5r75")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5979196, 1.145235, 0.9311228)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.2542584, 1.6072483, -1.2474132)
+
+[node name="ButterStick" parent="." unique_id=368692626 instance=ExtResource("19_7m6c0")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.37301314, 0.91303694, -1.2474132)
+
+[node name="FlourBag" parent="." unique_id=1826137429 instance=ExtResource("17_j7tmu")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.42607963, 1.6029354, -1.1756153)
+
+[node name="MilkCarton" parent="." unique_id=1825611120 instance=ExtResource("21_h8n6h")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.094815314, 1.6029354, -1.1845279)
+
+[node name="BakingSoda" parent="." unique_id=986325757 instance=ExtResource("22_ldkwu")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.058905005, 1.6419194, -1.1966885)
+
+[node name="SugarBag" parent="." unique_id=598892422 instance=ExtResource("23_qf8sd")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.23374504, 1.7102749, -1.2756621)
+
+[editable path="Kitchen"]

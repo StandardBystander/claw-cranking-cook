@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://c1gcyeakp6ihg" path="res://items/ingredients/fruit/banana_slices.tscn" id="7_lbtv7"]
 [ext_resource type="PackedScene" uid="uid://2vyp5ot1286a" path="res://items/ingredients/fruit/strawberry_slices.tscn" id="8_jmjcd"]
 [ext_resource type="PackedScene" uid="uid://bado7par7b6ix" path="res://items/ingredients/fruit/kiwi_slices.tscn" id="9_at73f"]
+[ext_resource type="PackedScene" uid="uid://cw6v2selqpsdx" path="res://items/ingredients/butter_wads.tscn" id="10_iyfdi"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4r0qh"]
 size = Vector3(0.07, 0.25, 0.025)
@@ -56,6 +57,14 @@ required = Dictionary[String, float]({
 result = ExtResource("9_at73f")
 metadata/_custom_type_script = "uid://cbqn3217gu25x"
 
+[sub_resource type="Resource" id="Resource_pk22j"]
+script = ExtResource("4_1la8s")
+required = Dictionary[String, float]({
+"Butter Stick": 1.0
+})
+result = ExtResource("10_iyfdi")
+metadata/_custom_type_script = "uid://cbqn3217gu25x"
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_fi6yu"]
 size = Vector3(0.1, 0.1, 0.1)
 
@@ -82,7 +91,7 @@ shape = SubResource("BoxShape3D_sps4m")
 
 [node name="RecipeZone" parent="." unique_id=425115406 instance=ExtResource("3_kekwe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.061486654, 0.042115055, 0)
-recipes = Array[ExtResource("4_1la8s")]([SubResource("Resource_lm8pr"), SubResource("Resource_nclb1"), SubResource("Resource_jmjcd"), SubResource("Resource_at73f"), SubResource("Resource_iyfdi")])
+recipes = Array[ExtResource("4_1la8s")]([SubResource("Resource_lm8pr"), SubResource("Resource_nclb1"), SubResource("Resource_jmjcd"), SubResource("Resource_at73f"), SubResource("Resource_iyfdi"), SubResource("Resource_pk22j")])
 making_seconds = 1.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RecipeZone" unique_id=1768662475]

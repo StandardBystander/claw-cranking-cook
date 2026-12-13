@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://cbqn3217gu25x" path="res://recipe.gd" id="4_n7wlt"]
 [ext_resource type="PackedScene" uid="uid://bg6cspeemx73f" path="res://items/ingredients/egg_half_fried.tscn" id="5_62yqg"]
 [ext_resource type="PackedScene" uid="uid://dcbwoptx4axut" path="res://items/ingredients/egg_fried.tscn" id="6_62yqg"]
+[ext_resource type="PackedScene" uid="uid://hsucrx8pxxsf" path="res://items/ingredients/pancake_pile.tscn" id="7_oxamr"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_bhvba"]
 radius = 0.3
@@ -24,6 +25,14 @@ required = Dictionary[String, float]({
 "Half Fried Egg": 50.0
 })
 result = ExtResource("6_62yqg")
+metadata/_custom_type_script = "uid://cbqn3217gu25x"
+
+[sub_resource type="Resource" id="Resource_pdolo"]
+script = ExtResource("4_n7wlt")
+required = Dictionary[String, float]({
+"Pancake Batter": 450.0
+})
+result = ExtResource("7_oxamr")
 metadata/_custom_type_script = "uid://cbqn3217gu25x"
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_1b5aa"]
@@ -51,8 +60,8 @@ hit_from_inside = true
 
 [node name="RecipeZone" parent="." unique_id=749811164 instance=ExtResource("3_bhvba")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
-recipes = Array[ExtResource("4_n7wlt")]([SubResource("Resource_1dyq8"), SubResource("Resource_oxamr")])
-making_seconds = 10.0
+recipes = Array[ExtResource("4_n7wlt")]([SubResource("Resource_1dyq8"), SubResource("Resource_oxamr"), SubResource("Resource_pdolo")])
+making_seconds = 60.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RecipeZone" unique_id=800505590]
 shape = SubResource("CylinderShape3D_1b5aa")

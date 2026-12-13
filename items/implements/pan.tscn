@@ -21,10 +21,6 @@ points = PackedVector3Array(0.12192094, -0.012130043, -0.08084999, 0.006064296, 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xpogv"]
 points = PackedVector3Array(0.30302143, 0.045801472, 0.013305731, 0.17265001, 0.01683572, -0.022902882, 0.17265001, 0.045801472, -0.022902882, 0.17265001, 0.01683572, 0.020545753, 0.30302143, 0.01683572, -0.01566286, 0.17265001, 0.045801472, 0.020545753, 0.2957729, 0.01683572, 0.020545753, 0.30302143, 0.045801472, -0.01566286, 0.2957729, 0.045801472, 0.020545753, 0.30302143, 0.01683572, 0.013305731, 0.17989853, 0.01683572, -0.022902882, 0.17989853, 0.045801472, -0.022902882)
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_4r0qh"]
-height = 0.04
-radius = 0.15
-
 [node name="Pan" type="RigidBody3D" unique_id=1788791789 groups=["Fireproof"]]
 collision_layer = 3
 collision_mask = 3
@@ -50,13 +46,11 @@ shape = SubResource("ConvexPolygonShape3D_42iyg")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=804878111]
 shape = SubResource("ConvexPolygonShape3D_xpogv")
 
-[node name="CollisionShape3DHelper" type="CollisionShape3D" parent="." unique_id=948473685]
-shape = SubResource("CylinderShape3D_4r0qh")
-
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1091550192]
 mesh = ExtResource("1_jhgnv")
 
 [node name="GrabComponent" parent="." unique_id=1363260739 instance=ExtResource("3_xhrly")]
+use_offset = false
 position_offset = Vector3(0.3, 0.03, 0)
 rotation_offset = Vector3(0, 3.1415927, 0)
 grab_threshold = 0.3

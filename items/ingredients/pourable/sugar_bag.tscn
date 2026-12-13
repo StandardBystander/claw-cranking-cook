@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://d3xq1fe7sbqtp"]
+
+[ext_resource type="Texture2D" uid="uid://f6sqvkokvkb7" path="res://items/ingredients/assets/sugar_bag_vhvrs_xbhhJR_edited.png" id="1_nm4ol"]
+[ext_resource type="PackedScene" uid="uid://88nqlqbko45g" path="res://items/grab_component.tscn" id="2_m264a"]
+[ext_resource type="PackedScene" uid="uid://duoml5xwkadbh" path="res://items/ingredients/ingredient_component.tscn" id="3_g47b2"]
+[ext_resource type="PackedScene" uid="uid://bsxywl5bpqnbe" path="res://items/ingredients/pourable/pourable_component.tscn" id="4_i2701"]
+[ext_resource type="Script" uid="uid://cvgyp4hqo0kfc" path="res://items/ingredients/pourable/pour_data.gd" id="5_rqlnj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bgx68"]
+size = Vector3(0.07, 0.2, 0.13)
+
+[sub_resource type="Resource" id="Resource_j7tmu"]
+script = ExtResource("5_rqlnj")
+is_powder = true
+color = Color(0.94, 0.9306, 0.893, 1)
+metadata/_custom_type_script = "uid://cvgyp4hqo0kfc"
+
+[node name="SugarBag" type="RigidBody3D" unique_id=723474456]
+collision_layer = 2
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1942002042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10284144, 0)
+shape = SubResource("BoxShape3D_bgx68")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1066864472]
+transform = Transform3D(-7.4309364e-10, 0, 0.017, 0, 0.017, 0, -0.017, 0, -7.4309364e-10, 0, 0.10433225, 0)
+texture = ExtResource("1_nm4ol")
+
+[node name="GrabComponent" parent="." unique_id=1363260739 instance=ExtResource("2_m264a")]
+position_offset = Vector3(0.05, 0, 0)
+grab_threshold = 0.1
+
+[node name="IngredientComponent" parent="." unique_id=215984431 instance=ExtResource("3_g47b2")]
+type = "White Sugar"
+amount = 1000.0
+
+[node name="PourableComponent" parent="." unique_id=1782329196 instance=ExtResource("4_i2701")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
+volume = 1800.0
+radius = 0.06
+pour_data = SubResource("Resource_j7tmu")

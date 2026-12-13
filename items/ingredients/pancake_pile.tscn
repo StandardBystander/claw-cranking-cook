@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://hsucrx8pxxsf"]
+
+[ext_resource type="Texture2D" uid="uid://b0k7owfxspdaw" path="res://items/ingredients/assets/pancake_2_legally_acquired.png" id="1_pdolo"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_4r0qh"]
+height = 0.2
+radius = 0.15
+
+[node name="PancakePile" type="RigidBody3D" unique_id=243539348]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=144486599]
+shape = SubResource("CylinderShape3D_4r0qh")
+
+[node name="Sprites" type="Node3D" parent="." unique_id=1575482787]
+
+[node name="Sprite3D" type="Sprite3D" parent="Sprites" unique_id=565710595]
+transform = Transform3D(0.10036959, 0.111471735, 0, 4.872584e-09, -4.387294e-09, 0.15, 0.111471735, -0.10036959, -6.5567085e-09, 0, -0.10364989, 0)
+texture = ExtResource("1_pdolo")
+
+[node name="Sprite3D2" type="Sprite3D" parent="Sprites" unique_id=586398296]
+transform = Transform3D(-0.015679277, 0.1491783, 0, 6.5207906e-09, 6.85363e-10, 0.15, 0.1491783, 0.015679277, -6.5567085e-09, 0, -0.07935527, 0)
+texture = ExtResource("1_pdolo")
+
+[node name="Sprite3D3" type="Sprite3D" parent="Sprites" unique_id=1512178045]
+transform = Transform3D(0.07499999, 0.12990382, 0, 5.678276e-09, -3.2783538e-09, 0.15, 0.12990382, -0.07499999, -6.5567085e-09, 0, -0.051858187, 0)
+texture = ExtResource("1_pdolo")
+
+[node name="Sprite3D5" type="Sprite3D" parent="Sprites" unique_id=968670549]
+transform = Transform3D(-0.13703182, 0.06101049, 0, 2.6668532e-09, 5.9898517e-09, 0.15, 0.06101049, 0.13703182, -6.5567085e-09, 0, -0.028392881, 0)
+texture = ExtResource("1_pdolo")
+
+[node name="Sprite3D6" type="Sprite3D" parent="Sprites" unique_id=1917205544]
+transform = Transform3D(0.10419876, -0.10790097, 0, -4.7165014e-09, -4.5546726e-09, 0.15, -0.10790097, -0.10419876, -6.5567085e-09, 0, -0.0031015873, 0)
+texture = ExtResource("1_pdolo")
+
+[node name="Sprite3D7" type="Sprite3D" parent="Sprites" unique_id=2009444049]
+transform = Transform3D(0.13907759, -0.056190994, 0, -2.4561864e-09, -6.0792744e-09, 0.15, -0.056190994, -0.13907759, -6.5567085e-09, 0, 0.027627453, 0)
+texture = ExtResource("1_pdolo")
+
+[node name="Sprite3D8" type="Sprite3D" parent="Sprites" unique_id=73174412]
+transform = Transform3D(0.10036962, 0.11147172, 0, 4.8725837e-09, -4.3872954e-09, 0.15, 0.11147172, -0.10036962, -6.5567085e-09, 0, 0.065613866, 0)
+texture = ExtResource("1_pdolo")
+
+[node name="Sprite3D9" type="Sprite3D" parent="Sprites" unique_id=73681611]
+transform = Transform3D(0.15, 0, 0, 0, -6.5567085e-09, 0.15, 0, -0.15, -6.5567085e-09, 0, 0.10544789, 0)
+texture = ExtResource("1_pdolo")

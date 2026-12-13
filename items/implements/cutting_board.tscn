@@ -21,6 +21,7 @@ mesh = ExtResource("1_q0rds")
 
 [node name="GrabComponent" parent="." unique_id=1995474417 instance=ExtResource("2_kmu75")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
+use_offset = false
 position_offset = Vector3(0.1, 0, 0)
 rotation_offset = Vector3(0, -1.5707964, 0)
 grab_threshold = 0.8

@@ -18,8 +18,12 @@ const CONSUME_RATIO: float = 1.3
 		ingredient.amount = value
 		value = max(value, 0.1)
 	
-		scale.x = pow(value, 1/2.0) * pour_data.scale_multiplier
+		scale.x = pow(value, 1/3.0 if pour_data.is_powder else 1/2.0) * pour_data.scale_multiplier
 		scale.z = scale.x
+		
+		if pour_data.is_powder:
+			$CSGCylinder3D.height = 0.01 * scale.x
+			$CSGCylinder3D.position.y = 0.005 * scale.x
 
 @onready var ingredient: IngredientComponent = $IngredientComponent
 
@@ -34,6 +38,9 @@ func _ready() -> void:
 	)
 	$Sprite3D.offset = pour_data.texture_offset
 	$Sprite3D.set_deferred("texture", pour_data.top_texture)
+	
+	if pour_data.is_powder:
+		$CSGCylinder3D.cone = true
 
 
 func _on_body_entered(body: Node) -> void:

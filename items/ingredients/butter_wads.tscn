@@ -1,0 +1,220 @@
+[gd_scene format=3 uid="uid://cw6v2selqpsdx"]
+
+[ext_resource type="PackedScene" uid="uid://88nqlqbko45g" path="res://items/grab_component.tscn" id="2_u2hhf"]
+[ext_resource type="PackedScene" uid="uid://duoml5xwkadbh" path="res://items/ingredients/ingredient_component.tscn" id="3_6s21j"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q0rds"]
+size = Vector3(0.04, 0.05, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4r0qh"]
+albedo_color = Color(0.8509804, 0.78431374, 0.5254902, 1)
+
+[node name="ButterWads" type="Node3D" unique_id=832066527]
+
+[node name="ButterWad" type="RigidBody3D" parent="." unique_id=236192466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0026979297, -0.08170113)
+collision_layer = 2
+collision_mask = 3
+mass = 0.15
+continuous_cd = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ButterWad" unique_id=1611230481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027631655, 0)
+shape = SubResource("BoxShape3D_q0rds")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="ButterWad" unique_id=1776530201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027644131, 0)
+size = Vector3(0.04, 0.05, 0.02)
+material = SubResource("StandardMaterial3D_4r0qh")
+
+[node name="GrabComponent" parent="ButterWad" unique_id=1363260739 instance=ExtResource("2_u2hhf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+position_offset = Vector3(0.05, 0, 0)
+grab_threshold = 0.1
+
+[node name="IngredientComponent" parent="ButterWad" unique_id=215984431 instance=ExtResource("3_6s21j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+type = "Butter Wad"
+amount = 1.0
+
+[node name="ButterWad2" type="RigidBody3D" parent="." unique_id=1706317880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0026979297, -0.054537155)
+collision_layer = 2
+collision_mask = 3
+mass = 0.15
+continuous_cd = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ButterWad2" unique_id=100590485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027631655, 0)
+shape = SubResource("BoxShape3D_q0rds")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="ButterWad2" unique_id=74672358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027644131, 0)
+size = Vector3(0.04, 0.05, 0.02)
+material = SubResource("StandardMaterial3D_4r0qh")
+
+[node name="GrabComponent" parent="ButterWad2" unique_id=354691843 instance=ExtResource("2_u2hhf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+position_offset = Vector3(0.05, 0, 0)
+grab_threshold = 0.1
+
+[node name="IngredientComponent" parent="ButterWad2" unique_id=146445727 instance=ExtResource("3_6s21j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+type = "Butter Wad"
+amount = 1.0
+
+[node name="ButterWad3" type="RigidBody3D" parent="." unique_id=1695706416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0026979297, -0.03067437)
+collision_layer = 2
+collision_mask = 3
+mass = 0.15
+continuous_cd = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ButterWad3" unique_id=1190297834]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027631655, 0)
+shape = SubResource("BoxShape3D_q0rds")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="ButterWad3" unique_id=2063748470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027644131, 0)
+size = Vector3(0.04, 0.05, 0.02)
+material = SubResource("StandardMaterial3D_4r0qh")
+
+[node name="GrabComponent" parent="ButterWad3" unique_id=1650531871 instance=ExtResource("2_u2hhf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+position_offset = Vector3(0.05, 0, 0)
+grab_threshold = 0.1
+
+[node name="IngredientComponent" parent="ButterWad3" unique_id=104337988 instance=ExtResource("3_6s21j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+type = "Butter Wad"
+amount = 1.0
+
+[node name="ButterWad4" type="RigidBody3D" parent="." unique_id=229852178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0026979297, -0.008440359)
+collision_layer = 2
+collision_mask = 3
+mass = 0.15
+continuous_cd = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ButterWad4" unique_id=1292158589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027631655, 0)
+shape = SubResource("BoxShape3D_q0rds")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="ButterWad4" unique_id=459326486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027644131, 0)
+size = Vector3(0.04, 0.05, 0.02)
+material = SubResource("StandardMaterial3D_4r0qh")
+
+[node name="GrabComponent" parent="ButterWad4" unique_id=412155404 instance=ExtResource("2_u2hhf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+position_offset = Vector3(0.05, 0, 0)
+grab_threshold = 0.1
+
+[node name="IngredientComponent" parent="ButterWad4" unique_id=1004765846 instance=ExtResource("3_6s21j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+type = "Butter Wad"
+amount = 1.0
+
+[node name="ButterWad5" type="RigidBody3D" parent="." unique_id=1613297915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0026979297, 0.0138311405)
+collision_layer = 2
+collision_mask = 3
+mass = 0.15
+continuous_cd = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ButterWad5" unique_id=999694693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027631655, 0)
+shape = SubResource("BoxShape3D_q0rds")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="ButterWad5" unique_id=1724687227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027644131, 0)
+size = Vector3(0.04, 0.05, 0.02)
+material = SubResource("StandardMaterial3D_4r0qh")
+
+[node name="GrabComponent" parent="ButterWad5" unique_id=1893084521 instance=ExtResource("2_u2hhf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+position_offset = Vector3(0.05, 0, 0)
+grab_threshold = 0.1
+
+[node name="IngredientComponent" parent="ButterWad5" unique_id=1474514794 instance=ExtResource("3_6s21j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+type = "Butter Wad"
+amount = 1.0
+
+[node name="ButterWad6" type="RigidBody3D" parent="." unique_id=20157694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0026979297, 0.036867775)
+collision_layer = 2
+collision_mask = 3
+mass = 0.15
+continuous_cd = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ButterWad6" unique_id=265165568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027631655, 0)
+shape = SubResource("BoxShape3D_q0rds")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="ButterWad6" unique_id=278824324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027644131, 0)
+size = Vector3(0.04, 0.05, 0.02)
+material = SubResource("StandardMaterial3D_4r0qh")
+
+[node name="GrabComponent" parent="ButterWad6" unique_id=75420824 instance=ExtResource("2_u2hhf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+position_offset = Vector3(0.05, 0, 0)
+grab_threshold = 0.1
+
+[node name="IngredientComponent" parent="ButterWad6" unique_id=1539754470 instance=ExtResource("3_6s21j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+type = "Butter Wad"
+amount = 1.0
+
+[node name="ButterWad7" type="RigidBody3D" parent="." unique_id=132927154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0026979297, 0.05921734)
+collision_layer = 2
+collision_mask = 3
+mass = 0.15
+continuous_cd = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ButterWad7" unique_id=1920881010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027631655, 0)
+shape = SubResource("BoxShape3D_q0rds")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="ButterWad7" unique_id=649866661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027644131, 0)
+size = Vector3(0.04, 0.05, 0.02)
+material = SubResource("StandardMaterial3D_4r0qh")
+
+[node name="GrabComponent" parent="ButterWad7" unique_id=624896212 instance=ExtResource("2_u2hhf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+position_offset = Vector3(0.05, 0, 0)
+grab_threshold = 0.1
+
+[node name="IngredientComponent" parent="ButterWad7" unique_id=1757247352 instance=ExtResource("3_6s21j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+type = "Butter Wad"
+amount = 1.0
+
+[node name="ButterWad8" type="RigidBody3D" parent="." unique_id=1736825044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0026979297, 0.08232502)
+collision_layer = 2
+collision_mask = 3
+mass = 0.15
+continuous_cd = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ButterWad8" unique_id=263143013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027631655, 0)
+shape = SubResource("BoxShape3D_q0rds")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="ButterWad8" unique_id=1007521614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027644131, 0)
+size = Vector3(0.04, 0.05, 0.02)
+material = SubResource("StandardMaterial3D_4r0qh")
+
+[node name="GrabComponent" parent="ButterWad8" unique_id=1500523936 instance=ExtResource("2_u2hhf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+position_offset = Vector3(0.05, 0, 0)
+grab_threshold = 0.1
+
+[node name="IngredientComponent" parent="ButterWad8" unique_id=1390231812 instance=ExtResource("3_6s21j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05140686, 0)
+type = "Butter Wad"
+amount = 1.0

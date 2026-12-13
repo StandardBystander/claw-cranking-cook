@@ -42,8 +42,7 @@ materials/extract_path=""
 _subresources={
 "nodes": {
 "PATH:Counters": {
-"generate/physics": true,
-"physics/shape_type": 2
+"physics/shape_type": 1
 },
 "PATH:Drawers": {
 "generate/physics": true

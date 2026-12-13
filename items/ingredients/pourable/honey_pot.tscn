@@ -13,11 +13,14 @@ radius = 0.066
 [sub_resource type="Resource" id="Resource_4r0qh"]
 script = ExtResource("5_5n3oe")
 surface_tension = 8.0
-color = Color(1, 0.82800007, 0.13999999, 0.5019608)
 viscosity = 1.5
+scale_multiplier = 0.75
+color = Color(1, 0.82800007, 0.13999999, 0.5019608)
 metadata/_custom_type_script = "uid://cvgyp4hqo0kfc"
 
 [node name="HoneyPot" type="RigidBody3D" unique_id=723474456]
+collision_layer = 2
+collision_mask = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1942002042]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.083, 0)

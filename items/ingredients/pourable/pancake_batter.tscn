@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dx7hqh5s6eywt"]
+
+[ext_resource type="Script" uid="uid://cs64f6kn7n2wu" path="res://items/ingredients/pourable/pancake_batter.gd" id="1_4o6e1"]
+[ext_resource type="PackedScene" uid="uid://bsxywl5bpqnbe" path="res://items/ingredients/pourable/pourable_component.tscn" id="2_2f125"]
+[ext_resource type="Script" uid="uid://cvgyp4hqo0kfc" path="res://items/ingredients/pourable/pour_data.gd" id="3_ardxt"]
+[ext_resource type="Script" uid="uid://b1brtlfuxc6ok" path="res://items/ingredients/ingredient_component.gd" id="4_v61g6"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4r0qh"]
+radius = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4r0qh"]
+albedo_color = Color(0.78, 0.70979995, 0.54599994, 1)
+
+[sub_resource type="Resource" id="Resource_4r0qh"]
+script = ExtResource("3_ardxt")
+color = Color(0.78, 0.70979995, 0.54599994, 1)
+metadata/_custom_type_script = "uid://cvgyp4hqo0kfc"
+
+[node name="PancakeBatter" type="Area3D" unique_id=1093064504]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("1_4o6e1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1706426746]
+shape = SubResource("SphereShape3D_4r0qh")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=847814777]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0.05, 0)
+radius = 2.5
+height = 0.5
+sides = 16
+material = SubResource("StandardMaterial3D_4r0qh")
+
+[node name="PourableComponent" parent="." unique_id=1782329196 instance=ExtResource("2_2f125")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+volume = 600.0
+radius = 0.14
+pour_data = SubResource("Resource_4r0qh")
+
+[node name="IngredientComponent" type="Area3D" parent="." unique_id=1453793344]
+script = ExtResource("4_v61g6")
+amount = 480.0
+metadata/_custom_type_script = "uid://b1brtlfuxc6ok"
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

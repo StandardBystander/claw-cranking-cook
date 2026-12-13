@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dggq75vv3rw6j"]
+
+[ext_resource type="Texture2D" uid="uid://dj08g2jwuhlvf" path="res://items/ingredients/assets/milk_carton_pngplay_591848.png" id="1_q7pt2"]
+[ext_resource type="PackedScene" uid="uid://88nqlqbko45g" path="res://items/grab_component.tscn" id="2_n6i7p"]
+[ext_resource type="PackedScene" uid="uid://duoml5xwkadbh" path="res://items/ingredients/ingredient_component.tscn" id="3_i0t3u"]
+[ext_resource type="PackedScene" uid="uid://bsxywl5bpqnbe" path="res://items/ingredients/pourable/pourable_component.tscn" id="4_jxxbl"]
+[ext_resource type="Script" uid="uid://cvgyp4hqo0kfc" path="res://items/ingredients/pourable/pour_data.gd" id="5_s87ch"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bgx68"]
+size = Vector3(0.1, 0.3, 0.1)
+
+[sub_resource type="Resource" id="Resource_j7tmu"]
+script = ExtResource("5_s87ch")
+color = Color(0.94, 0.92496, 0.86480004, 1)
+metadata/_custom_type_script = "uid://cvgyp4hqo0kfc"
+
+[node name="MilkCarton" type="RigidBody3D" unique_id=723474456]
+collision_layer = 2
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1942002042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15150656, 0)
+shape = SubResource("BoxShape3D_bgx68")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1066864472]
+transform = Transform3D(-1.3113416e-09, 0, 0.03, 0, 0.03, 0, -0.03, 0, -1.3113416e-09, 0, 0.16099021, 0)
+texture = ExtResource("1_q7pt2")
+
+[node name="GrabComponent" parent="." unique_id=1363260739 instance=ExtResource("2_n6i7p")]
+position_offset = Vector3(0.05, 0, 0)
+grab_threshold = 0.1
+
+[node name="IngredientComponent" parent="." unique_id=215984431 instance=ExtResource("3_i0t3u")]
+type = "Milk"
+amount = 800.0
+
+[node name="PourableComponent" parent="." unique_id=1782329196 instance=ExtResource("4_jxxbl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29126373, 0)
+volume = 1000.0
+radius = 0.05
+pour_data = SubResource("Resource_j7tmu")

@@ -95,6 +95,14 @@ metadata/_custom_type_script = "uid://cbqn3217gu25x"
 
 [sub_resource type="Resource" id="Resource_lxae7"]
 script = ExtResource("4_o8n3r")
+required = Dictionary[String, float]({
+"Baking Soda": 17.5,
+"Butter Wad": 3.0,
+"Egg": 50.0,
+"Flour": 360.0,
+"Milk": 300.0,
+"Sugar": 15.0
+})
 metadata/_custom_type_script = "uid://cbqn3217gu25x"
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_4r0qh"]
@@ -176,6 +184,7 @@ shape = SubResource("ConvexPolygonShape3D_7tp0t")
 shape = SubResource("ConvexPolygonShape3D_0w4ip")
 
 [node name="GrabComponent" parent="." unique_id=1363260739 instance=ExtResource("2_r61hp")]
+use_offset = false
 position_offset = Vector3(0, 0.025, 0)
 grab_threshold = 0.8
 
@@ -185,7 +194,7 @@ shape = SubResource("CylinderShape3D_24gpi")
 
 [node name="RecipeZone" parent="." unique_id=749811164 instance=ExtResource("3_ndm4l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09519305, 0)
-recipes = Array[ExtResource("4_o8n3r")]([SubResource("Resource_o8n3r")])
+recipes = Array[ExtResource("4_o8n3r")]([SubResource("Resource_o8n3r"), SubResource("Resource_lxae7")])
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RecipeZone" unique_id=1496031158]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02348867, 0)

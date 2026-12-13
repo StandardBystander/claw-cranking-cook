@@ -3,6 +3,7 @@ class_name GrabComponent
 extends Area3D
 
 
+@export var use_offset := true
 @export var position_offset: Vector3
 @export_custom(PROPERTY_HINT_RANGE,
 		"-360,360,0.1,or_greater,or_less,radians") var rotation_offset: Vector3
@@ -47,8 +48,9 @@ func enter_grab(grab_sensor: Area3D) -> void:
 	
 	get_parent().reparent(grab_sensor)
 	
-	get_parent_node_3d().position = position_offset
-	get_parent_node_3d().rotation = rotation_offset
+	if use_offset:
+		get_parent_node_3d().position = position_offset
+		get_parent_node_3d().rotation = rotation_offset
 
 
 func exit_grab() -> void:
