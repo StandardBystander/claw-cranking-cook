@@ -52,6 +52,35 @@ transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -1.203527, 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1311042182]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
 
+[node name="PlateStack" type="Node3D" parent="." unique_id=526788286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2631195, 1.6149492, 1.2143669)
+
+[node name="Plate" parent="PlateStack" unique_id=992676992 instance=ExtResource("3_bffv1")]
+
+[node name="Plate2" parent="PlateStack" unique_id=1363079259 instance=ExtResource("3_bffv1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.022758842, 0)
+
+[node name="Plate3" parent="PlateStack" unique_id=1326128079 instance=ExtResource("3_bffv1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.051851988, 0)
+
+[node name="Plate4" parent="PlateStack" unique_id=1977861118 instance=ExtResource("3_bffv1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.082754135, 0)
+
+[node name="Plate5" parent="PlateStack" unique_id=754767249 instance=ExtResource("3_bffv1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11303949, 0)
+
+[node name="Plate6" parent="PlateStack" unique_id=1119229568 instance=ExtResource("3_bffv1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14482474, 0)
+
+[node name="Plate7" parent="PlateStack" unique_id=1957073775 instance=ExtResource("3_bffv1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18821096, 0)
+
+[node name="Plate8" parent="PlateStack" unique_id=1485909181 instance=ExtResource("3_bffv1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18821096, 0)
+
+[node name="Plate9" parent="PlateStack" unique_id=371974012 instance=ExtResource("3_bffv1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1119995, -0.44536448, 0)
+
 [node name="Bowl" parent="." unique_id=539357685 instance=ExtResource("4_elde1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.447631, 1.1695848, 1.2143669)
 

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bvesd4kg0xxjl"]
+
+[ext_resource type="ArrayMesh" uid="uid://drwtcara2ayri" path="res://items/implements/assets/plate.glb" id="1_7eyhk"]
+[ext_resource type="PackedScene" uid="uid://88nqlqbko45g" path="res://items/grab_component.tscn" id="2_7eyhk"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_yreti"]
+height = 0.02
+radius = 0.15
+
+[node name="Plate" type="RigidBody3D" unique_id=992676992]
+collision_layer = 2
+collision_mask = 3
+freeze_mode = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1704449858]
+shape = SubResource("CylinderShape3D_yreti")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=927451679]
+mesh = ExtResource("1_7eyhk")
+
+[node name="GrabComponent" parent="." unique_id=1363260739 instance=ExtResource("2_7eyhk")]
+position_offset = Vector3(0.1, 0, 0)
+grab_threshold = 0.8
